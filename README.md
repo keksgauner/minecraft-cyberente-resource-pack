@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/github/license/keksgauner/minecraft-cyberente-resource-pack?style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/blob/main/LICENSE)
 
 > 🛠️ Das **CyberEnte-Resource-Pack**!
-> 🍞 Dieses Pack wurde für den privaten CyberEnte-Server entwickelt und bringt eigene Items wie Brote, Cola und das Auto (`/vehicle`) ins Spiel.
+> 🍞 Dieses Pack wurde für den privaten CyberEnte-Server entwickelt und bringt eigene Items wie Brote, Cola, das Auto (`/vehicle`) und wehende Flaggen für Bedrock ins Spiel.
 
 ---
 
@@ -21,7 +21,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`tools/`** – Generatoren, z. B. `generate-car.py` für das Auto
+- 📁 **`tools/`** – Generatoren: `generate-car.py` (Auto), `generate-flags.py` (Flaggen)
 
 ---
 
@@ -36,6 +36,16 @@ python3 tools/generate-car.py && pnpm format
 ```
 
 Die Maße stammen aus `vehicles/CarModel.java` im Plugin. Sitzt das Auto auf Bedrock zu hoch oder zu tief, `BEDROCK_Y_OFFSET` im Skript anpassen und neu erzeugen.
+
+### 🏳️ Flaggen
+
+Java-Spieler sehen die Flaggen als Block-Displays aus dem Plugin. Für Bedrock-Spieler steht an der Mastspitze ein unsichtbarer Rüstungsständer mit dem Item `cyberente:flag_<id>` (Basis-Item `minecraft:paper`); das Attachable zeichnet die Flagge und lässt sie wehen. Quelle ist `tools/flags.json`, eine Kopie von `src/main/resources/flags.json` aus dem Plugin. Nach Änderungen dort kopieren und neu erzeugen:
+
+```sh
+python3 tools/generate-flags.py && pnpm format
+```
+
+Eigene Flaggen aus der `flags.json` im Plugin-Ordner des Servers sind nicht im Pack und auf Bedrock nicht sichtbar.
 
 ### 📥 Download (Java Edition)
 
