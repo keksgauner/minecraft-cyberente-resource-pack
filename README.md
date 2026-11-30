@@ -21,7 +21,6 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren: `generate_car.py` (Auto), `generate_cola.py` (Cola-Flasche), `generate_flags.py` (Flaggen); Aufruf über `pnpm generate`
 
 ---
 
