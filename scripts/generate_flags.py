@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Erzeugt wehende Flaggen-Modelle für Bedrock aus tools/flags.json.
+Erzeugt wehende Flaggen-Modelle für Bedrock aus scripts/flags.json.
 
-tools/flags.json ist eine Kopie von src/main/resources/flags.json aus dem Plugin
+scripts/flags.json ist eine Kopie von src/main/resources/flags.json aus dem Plugin
 (minecraft-cyberente). Nach Änderungen dort die Datei hierher kopieren und neu erzeugen.
 
 Java-Spieler sehen die Flaggen als Block-Displays aus dem Plugin. Bedrock kennt keine
@@ -19,7 +19,7 @@ Erzeugt bzw. aktualisiert:
 - bedrock/textures/item_texture.json                        Icon-Einträge cyberente.flag_*
 - geysermc/geyser_mappings.json                             Einträge unter minecraft:paper
 
-Aufruf aus dem Repo-Hauptordner: ``python3 tools/generate-flags.py [pfad/zu/flags.json] && pnpm format``.
+Aufruf aus dem Repo-Hauptordner: ``python3 scripts/generate_flags.py [pfad/zu/flags.json] && pnpm format``.
 """
 
 import json
@@ -235,7 +235,7 @@ def attachable(flag_id: str, width: int) -> dict:
 
 
 def main() -> None:
-    source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tools/flags.json"
+    source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "scripts/flags.json"
     designs = json.loads(source.read_text(encoding="utf-8"))
 
     for old in (ROOT / "bedrock/attachables").glob("cyberente.flag_*.json"):

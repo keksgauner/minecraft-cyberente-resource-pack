@@ -19,7 +19,7 @@ Erzeugt bzw. aktualisiert:
 - bedrock/textures/item_texture.json                      Icon-Einträge cyberente.car_*
 - geysermc/geyser_mappings.json                           Einträge unter minecraft:paper
 
-Aufruf aus dem Repo-Hauptordner: ``python3 tools/generate-car.py && pnpm format``.
+Aufruf aus dem Repo-Hauptordner: ``python3 scripts/generate_car.py && pnpm format``.
 Keine Abhängigkeiten außer der Standardbibliothek.
 """
 

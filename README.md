@@ -21,7 +21,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`tools/`** – Generatoren: `generate-car.py` (Auto), `generate-cola.py` (Cola-Flasche), `generate-flags.py` (Flaggen)
+- 📁 **`scripts/`** – Generatoren: `generate_car.py` (Auto), `generate_cola.py` (Cola-Flasche), `generate_flags.py` (Flaggen); Aufruf über `pnpm generate`
 
 ---
 
@@ -32,10 +32,10 @@ Das Auto gibt es in 12 Farben als Item `cyberente:car_<farbe>` (Basis-Item `mine
 Alle Auto-Dateien werden erzeugt, nicht von Hand bearbeitet:
 
 ```sh
-python3 tools/generate-car.py && pnpm format
+pnpm generate:car && pnpm format
 ```
 
-Die Maße stammen aus `vehicles/CarModel.java` im Plugin. Sitzt das Auto auf Bedrock zu hoch oder zu tief, `BEDROCK_Y_OFFSET` im Skript anpassen und neu erzeugen.
+Die Maße stammen aus `vehicles/CarModel.java` im Plugin. Sitzt das Auto auf Bedrock zu hoch oder zu tief, `BEDROCK_Y_OFFSET` in `scripts/generate_car.py` anpassen und neu erzeugen.
 
 ### 🥤 Cola
 
@@ -44,17 +44,17 @@ Die Cola ist ein Trank (`minecraft:potion`) mit dem Item-Modell `cyberente:cola_
 Modell, Farbpalette, Bedrock-Geometrie, Animationen, Attachable und Icon werden erzeugt, nicht von Hand bearbeitet:
 
 ```sh
-python3 tools/generate-cola.py && pnpm format
+pnpm generate:cola && pnpm format
 ```
 
 Die Form steht als Liste von Schichten (`PROFILE`) im Skript, die Lage in Hand, Inventar usw. in `DISPLAY`; die Bedrock-Animationen werden daraus umgerechnet.
 
 ### 🏳️ Flaggen
 
-Java-Spieler sehen die Flaggen als Block-Displays aus dem Plugin. Für Bedrock-Spieler steht an der Mastspitze ein unsichtbarer Rüstungsständer mit dem Item `cyberente:flag_<id>` (Basis-Item `minecraft:paper`); das Attachable zeichnet die Flagge und lässt sie wehen. Quelle ist `tools/flags.json`, eine Kopie von `src/main/resources/flags.json` aus dem Plugin. Nach Änderungen dort kopieren und neu erzeugen:
+Java-Spieler sehen die Flaggen als Block-Displays aus dem Plugin. Für Bedrock-Spieler steht an der Mastspitze ein unsichtbarer Rüstungsständer mit dem Item `cyberente:flag_<id>` (Basis-Item `minecraft:paper`); das Attachable zeichnet die Flagge und lässt sie wehen. Quelle ist `scripts/flags.json`, eine Kopie von `src/main/resources/flags.json` aus dem Plugin. Nach Änderungen dort kopieren und neu erzeugen:
 
 ```sh
-python3 tools/generate-flags.py && pnpm format
+pnpm generate:flags && pnpm format
 ```
 
 Eigene Flaggen aus der `flags.json` im Plugin-Ordner des Servers sind nicht im Pack und auf Bedrock nicht sichtbar.

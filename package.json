@@ -5,6 +5,10 @@
     "description": "Minecraft Resource Pack für den privaten CyberEnte-Server (Java & Bedrock Edition)",
     "scripts": {
         "test": "pnpm run validate:json",
+        "generate": "pnpm run generate:car && pnpm run generate:cola && pnpm run generate:flags && pnpm run format",
+        "generate:car": "python3 -I scripts/generate_car.py",
+        "generate:cola": "python3 -I scripts/generate_cola.py",
+        "generate:flags": "python3 -I scripts/generate_flags.py",
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",
         "validate:json": "pnpm run validate:geyser && pnpm run validate:items && pnpm run validate:models",

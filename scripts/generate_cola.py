@@ -21,7 +21,7 @@ Erzeugt bzw. aktualisiert:
 Item-Definition, Geyser-Mapping und der Eintrag ``cyberente.cola_potion`` in
 bedrock/textures/item_texture.json bleiben unverändert.
 
-Aufruf aus dem Repo-Hauptordner: ``python3 tools/generate-cola.py && pnpm format``.
+Aufruf aus dem Repo-Hauptordner: ``python3 scripts/generate_cola.py && pnpm format``.
 Keine Abhängigkeiten außer der Standardbibliothek.
 """
 

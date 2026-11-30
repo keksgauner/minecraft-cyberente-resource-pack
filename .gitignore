@@ -40,3 +40,6 @@ node_modules/
 # Pack exports
 *.zip
 
+
+# Python
+__pycache__/
