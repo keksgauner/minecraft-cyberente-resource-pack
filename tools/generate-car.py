@@ -98,11 +98,14 @@ BEDROCK_FIXED_COLORS = {
 # ist halb so groß und wird in den Display-Einstellungen wieder vergrößert.
 JAVA_SCALE = 8.0  # Pixel pro Block im Java-Modell (16 = Originalgröße)
 
-# Bedrock: Ursprung der Geometrie sind die Füße des Rüstungsständers. Der Ständer fährt als
-# Passagier des Sitz-Schweins mit, seine Füße sind etwa 0,63 Blöcke über dem Boden
-# (Car.PASSENGER_HEIGHT im Plugin). Das Modell wird um so viel nach unten verschoben.
-# Sitzt das Auto auf Bedrock zu hoch oder zu tief, nur diesen Wert anpassen und neu erzeugen.
-BEDROCK_Y_OFFSET = -10.0  # Pixel
+# Bedrock: Ursprung der Geometrie sind die Füße des Rüstungsständers (Marker). Der Ständer fährt
+# als Passagier des Sitz-Schweins mit. Geyser setzt ihn auf Hitbox-Höhe des Baby-Schweins × 0,75
+# = 0,45 × 0,75 = 0,3375 Blöcke über den Boden (EntityUtils.updateMountOffset; das SCALE-Attribut
+# des Sitzes ändert dort nur die gezeichnete Größe, Marker haben keinen eigenen Versatz). Das
+# Modell wird um so viel nach unten verschoben. Auf Java wären es 0,634 Blöcke, Java-Spieler sehen
+# den Ständer aber nicht. Sitzt das Auto auf Bedrock zu hoch oder zu tief, nur diesen Wert anpassen
+# und neu erzeugen.
+BEDROCK_Y_OFFSET = -5.4  # Pixel
 
 
 def write_json(path: Path, data) -> None:
@@ -178,7 +181,8 @@ def java_models() -> None:
 def bedrock_geometry() -> None:
     cubes = []
     for role, (cx, cy, cz), (sx, sy, sz) in PARTS:
-        # Bedrock-Modelle schauen nach -Z, links ist -X: Java-Koordinaten an X und Z spiegeln.
+        # Bedrock-Modelle schauen nach -Z (links ist +X): Java-Z spiegeln. X wird mitgespiegelt
+        # (Drehung um 180°), das Auto ist links und rechts gleich, man sieht davon nichts.
         origin = [r(-(cx + sx / 2) * 16), r((cy - sy / 2) * 16), r(-(cz + sz / 2) * 16)]
         size = [r(sx * 16), r(sy * 16), r(sz * 16)]
         u, v = BEDROCK_SLOTS[role]
