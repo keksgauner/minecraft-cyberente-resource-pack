@@ -28,7 +28,7 @@
     "devDependencies": {
         "ajv-cli": "^5.0.0",
         "ajv-formats": "^3.0.1",
-        "prettier": "^3.8.1"
+        "prettier": "^3.10.1"
     },
     "engines": {
         "node": ">=v22.11.0",
