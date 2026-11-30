@@ -1,0 +1,38 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "cyberente:flag_lt",
+            "materials": {
+                "default": "entity_alphatest",
+                "enchanted": "entity_alphatest_glint"
+            },
+            "textures": {
+                "default": "textures/entity/flags/lt",
+                "enchanted": "textures/misc/enchanted_item_glint"
+            },
+            "geometry": {
+                "default": "geometry.cyberente.flag_lt"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.head = c.item_slot == 'head' && !c.is_first_person;",
+                    "v.flag_phase = (q.position(0) * 37 + q.position(2) * 53);"
+                ],
+                "animate": [
+                    {
+                        "wave": "v.head"
+                    },
+                    {
+                        "hide": "!v.head"
+                    }
+                ]
+            },
+            "animations": {
+                "wave": "animation.cyberente.flag.wave_15",
+                "hide": "animation.cyberente.flag.hide"
+            },
+            "render_controllers": ["controller.render.item_default"]
+        }
+    }
+}

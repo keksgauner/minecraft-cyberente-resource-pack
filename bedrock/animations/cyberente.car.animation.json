@@ -1,0 +1,21 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.cyberente.car.head": {
+            "loop": true,
+            "bones": {
+                "car": {
+                    "position": [0, -5.4, 0]
+                }
+            }
+        },
+        "animation.cyberente.car.hide": {
+            "loop": true,
+            "bones": {
+                "car": {
+                    "scale": 0
+                }
+            }
+        }
+    }
+}

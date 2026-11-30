@@ -19,6 +19,129 @@
         },
         "cyberente.bire_bread": {
             "textures": "textures/items/bread"
+        },
+        "cyberente.car_red": {
+            "textures": "textures/item/car/car_red"
+        },
+        "cyberente.car_blue": {
+            "textures": "textures/item/car/car_blue"
+        },
+        "cyberente.car_light_blue": {
+            "textures": "textures/item/car/car_light_blue"
+        },
+        "cyberente.car_green": {
+            "textures": "textures/item/car/car_green"
+        },
+        "cyberente.car_yellow": {
+            "textures": "textures/item/car/car_yellow"
+        },
+        "cyberente.car_orange": {
+            "textures": "textures/item/car/car_orange"
+        },
+        "cyberente.car_purple": {
+            "textures": "textures/item/car/car_purple"
+        },
+        "cyberente.car_pink": {
+            "textures": "textures/item/car/car_pink"
+        },
+        "cyberente.car_black": {
+            "textures": "textures/item/car/car_black"
+        },
+        "cyberente.car_white": {
+            "textures": "textures/item/car/car_white"
+        },
+        "cyberente.car_gray": {
+            "textures": "textures/item/car/car_gray"
+        },
+        "cyberente.car_cyan": {
+            "textures": "textures/item/car/car_cyan"
+        },
+        "cyberente.flag_de": {
+            "textures": "textures/entity/flags/de"
+        },
+        "cyberente.flag_at": {
+            "textures": "textures/entity/flags/at"
+        },
+        "cyberente.flag_ch": {
+            "textures": "textures/entity/flags/ch"
+        },
+        "cyberente.flag_regenbogen": {
+            "textures": "textures/entity/flags/regenbogen"
+        },
+        "cyberente.flag_be": {
+            "textures": "textures/entity/flags/be"
+        },
+        "cyberente.flag_bg": {
+            "textures": "textures/entity/flags/bg"
+        },
+        "cyberente.flag_dk": {
+            "textures": "textures/entity/flags/dk"
+        },
+        "cyberente.flag_ee": {
+            "textures": "textures/entity/flags/ee"
+        },
+        "cyberente.flag_fi": {
+            "textures": "textures/entity/flags/fi"
+        },
+        "cyberente.flag_fr": {
+            "textures": "textures/entity/flags/fr"
+        },
+        "cyberente.flag_gr": {
+            "textures": "textures/entity/flags/gr"
+        },
+        "cyberente.flag_ie": {
+            "textures": "textures/entity/flags/ie"
+        },
+        "cyberente.flag_it": {
+            "textures": "textures/entity/flags/it"
+        },
+        "cyberente.flag_hr": {
+            "textures": "textures/entity/flags/hr"
+        },
+        "cyberente.flag_lv": {
+            "textures": "textures/entity/flags/lv"
+        },
+        "cyberente.flag_lt": {
+            "textures": "textures/entity/flags/lt"
+        },
+        "cyberente.flag_lu": {
+            "textures": "textures/entity/flags/lu"
+        },
+        "cyberente.flag_mt": {
+            "textures": "textures/entity/flags/mt"
+        },
+        "cyberente.flag_nl": {
+            "textures": "textures/entity/flags/nl"
+        },
+        "cyberente.flag_pl": {
+            "textures": "textures/entity/flags/pl"
+        },
+        "cyberente.flag_pt": {
+            "textures": "textures/entity/flags/pt"
+        },
+        "cyberente.flag_ro": {
+            "textures": "textures/entity/flags/ro"
+        },
+        "cyberente.flag_se": {
+            "textures": "textures/entity/flags/se"
+        },
+        "cyberente.flag_sk": {
+            "textures": "textures/entity/flags/sk"
+        },
+        "cyberente.flag_si": {
+            "textures": "textures/entity/flags/si"
+        },
+        "cyberente.flag_es": {
+            "textures": "textures/entity/flags/es"
+        },
+        "cyberente.flag_cz": {
+            "textures": "textures/entity/flags/cz"
+        },
+        "cyberente.flag_hu": {
+            "textures": "textures/entity/flags/hu"
+        },
+        "cyberente.flag_cy": {
+            "textures": "textures/entity/flags/cy"
         }
     }
 }

@@ -1,0 +1,404 @@
+{
+    "format_version": "1.8.0",
+    "animations": {
+        "animation.cyberente.flag.wave_10": {
+            "loop": true,
+            "bones": {
+                "col0": {
+                    "rotation": [
+                        0,
+                        "2.687 * math.sin(q.life_time * 200.54 - 13.85 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col1": {
+                    "rotation": [
+                        0,
+                        "3.249 * math.sin(q.life_time * 200.54 - 41.54 + v.flag_phase) - 2.687 * math.sin(q.life_time * 200.54 - 13.85 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col2": {
+                    "rotation": [
+                        0,
+                        "3.810 * math.sin(q.life_time * 200.54 - 69.23 + v.flag_phase) - 3.249 * math.sin(q.life_time * 200.54 - 41.54 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col3": {
+                    "rotation": [
+                        0,
+                        "4.372 * math.sin(q.life_time * 200.54 - 96.92 + v.flag_phase) - 3.810 * math.sin(q.life_time * 200.54 - 69.23 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col4": {
+                    "rotation": [
+                        0,
+                        "4.933 * math.sin(q.life_time * 200.54 - 124.62 + v.flag_phase) - 4.372 * math.sin(q.life_time * 200.54 - 96.92 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col5": {
+                    "rotation": [
+                        0,
+                        "5.495 * math.sin(q.life_time * 200.54 - 152.31 + v.flag_phase) - 4.933 * math.sin(q.life_time * 200.54 - 124.62 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col6": {
+                    "rotation": [
+                        0,
+                        "6.056 * math.sin(q.life_time * 200.54 - 180.00 + v.flag_phase) - 5.495 * math.sin(q.life_time * 200.54 - 152.31 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col7": {
+                    "rotation": [
+                        0,
+                        "6.618 * math.sin(q.life_time * 200.54 - 207.69 + v.flag_phase) - 6.056 * math.sin(q.life_time * 200.54 - 180.00 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col8": {
+                    "rotation": [
+                        0,
+                        "7.179 * math.sin(q.life_time * 200.54 - 235.38 + v.flag_phase) - 6.618 * math.sin(q.life_time * 200.54 - 207.69 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col9": {
+                    "rotation": [
+                        0,
+                        "7.741 * math.sin(q.life_time * 200.54 - 263.08 + v.flag_phase) - 7.179 * math.sin(q.life_time * 200.54 - 235.38 + v.flag_phase)",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.cyberente.flag.wave_12": {
+            "loop": true,
+            "bones": {
+                "col0": {
+                    "rotation": [
+                        0,
+                        "2.640 * math.sin(q.life_time * 200.54 - 13.85 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col1": {
+                    "rotation": [
+                        0,
+                        "3.108 * math.sin(q.life_time * 200.54 - 41.54 + v.flag_phase) - 2.640 * math.sin(q.life_time * 200.54 - 13.85 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col2": {
+                    "rotation": [
+                        0,
+                        "3.576 * math.sin(q.life_time * 200.54 - 69.23 + v.flag_phase) - 3.108 * math.sin(q.life_time * 200.54 - 41.54 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col3": {
+                    "rotation": [
+                        0,
+                        "4.044 * math.sin(q.life_time * 200.54 - 96.92 + v.flag_phase) - 3.576 * math.sin(q.life_time * 200.54 - 69.23 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col4": {
+                    "rotation": [
+                        0,
+                        "4.512 * math.sin(q.life_time * 200.54 - 124.62 + v.flag_phase) - 4.044 * math.sin(q.life_time * 200.54 - 96.92 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col5": {
+                    "rotation": [
+                        0,
+                        "4.980 * math.sin(q.life_time * 200.54 - 152.31 + v.flag_phase) - 4.512 * math.sin(q.life_time * 200.54 - 124.62 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col6": {
+                    "rotation": [
+                        0,
+                        "5.448 * math.sin(q.life_time * 200.54 - 180.00 + v.flag_phase) - 4.980 * math.sin(q.life_time * 200.54 - 152.31 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col7": {
+                    "rotation": [
+                        0,
+                        "5.916 * math.sin(q.life_time * 200.54 - 207.69 + v.flag_phase) - 5.448 * math.sin(q.life_time * 200.54 - 180.00 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col8": {
+                    "rotation": [
+                        0,
+                        "6.384 * math.sin(q.life_time * 200.54 - 235.38 + v.flag_phase) - 5.916 * math.sin(q.life_time * 200.54 - 207.69 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col9": {
+                    "rotation": [
+                        0,
+                        "6.852 * math.sin(q.life_time * 200.54 - 263.08 + v.flag_phase) - 6.384 * math.sin(q.life_time * 200.54 - 235.38 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col10": {
+                    "rotation": [
+                        0,
+                        "7.320 * math.sin(q.life_time * 200.54 - 290.77 + v.flag_phase) - 6.852 * math.sin(q.life_time * 200.54 - 263.08 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col11": {
+                    "rotation": [
+                        0,
+                        "7.787 * math.sin(q.life_time * 200.54 - 318.46 + v.flag_phase) - 7.320 * math.sin(q.life_time * 200.54 - 290.77 + v.flag_phase)",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.cyberente.flag.wave_15": {
+            "loop": true,
+            "bones": {
+                "col0": {
+                    "rotation": [
+                        0,
+                        "2.594 * math.sin(q.life_time * 200.54 - 13.85 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col1": {
+                    "rotation": [
+                        0,
+                        "2.968 * math.sin(q.life_time * 200.54 - 41.54 + v.flag_phase) - 2.594 * math.sin(q.life_time * 200.54 - 13.85 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col2": {
+                    "rotation": [
+                        0,
+                        "3.342 * math.sin(q.life_time * 200.54 - 69.23 + v.flag_phase) - 2.968 * math.sin(q.life_time * 200.54 - 41.54 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col3": {
+                    "rotation": [
+                        0,
+                        "3.717 * math.sin(q.life_time * 200.54 - 96.92 + v.flag_phase) - 3.342 * math.sin(q.life_time * 200.54 - 69.23 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col4": {
+                    "rotation": [
+                        0,
+                        "4.091 * math.sin(q.life_time * 200.54 - 124.62 + v.flag_phase) - 3.717 * math.sin(q.life_time * 200.54 - 96.92 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col5": {
+                    "rotation": [
+                        0,
+                        "4.465 * math.sin(q.life_time * 200.54 - 152.31 + v.flag_phase) - 4.091 * math.sin(q.life_time * 200.54 - 124.62 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col6": {
+                    "rotation": [
+                        0,
+                        "4.840 * math.sin(q.life_time * 200.54 - 180.00 + v.flag_phase) - 4.465 * math.sin(q.life_time * 200.54 - 152.31 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col7": {
+                    "rotation": [
+                        0,
+                        "5.214 * math.sin(q.life_time * 200.54 - 207.69 + v.flag_phase) - 4.840 * math.sin(q.life_time * 200.54 - 180.00 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col8": {
+                    "rotation": [
+                        0,
+                        "5.588 * math.sin(q.life_time * 200.54 - 235.38 + v.flag_phase) - 5.214 * math.sin(q.life_time * 200.54 - 207.69 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col9": {
+                    "rotation": [
+                        0,
+                        "5.963 * math.sin(q.life_time * 200.54 - 263.08 + v.flag_phase) - 5.588 * math.sin(q.life_time * 200.54 - 235.38 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col10": {
+                    "rotation": [
+                        0,
+                        "6.337 * math.sin(q.life_time * 200.54 - 290.77 + v.flag_phase) - 5.963 * math.sin(q.life_time * 200.54 - 263.08 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col11": {
+                    "rotation": [
+                        0,
+                        "6.711 * math.sin(q.life_time * 200.54 - 318.46 + v.flag_phase) - 6.337 * math.sin(q.life_time * 200.54 - 290.77 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col12": {
+                    "rotation": [
+                        0,
+                        "7.086 * math.sin(q.life_time * 200.54 - 346.15 + v.flag_phase) - 6.711 * math.sin(q.life_time * 200.54 - 318.46 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col13": {
+                    "rotation": [
+                        0,
+                        "7.460 * math.sin(q.life_time * 200.54 - 373.85 + v.flag_phase) - 7.086 * math.sin(q.life_time * 200.54 - 346.15 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col14": {
+                    "rotation": [
+                        0,
+                        "7.834 * math.sin(q.life_time * 200.54 - 401.54 + v.flag_phase) - 7.460 * math.sin(q.life_time * 200.54 - 373.85 + v.flag_phase)",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.cyberente.flag.wave_16": {
+            "loop": true,
+            "bones": {
+                "col0": {
+                    "rotation": [
+                        0,
+                        "2.582 * math.sin(q.life_time * 200.54 - 13.85 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col1": {
+                    "rotation": [
+                        0,
+                        "2.933 * math.sin(q.life_time * 200.54 - 41.54 + v.flag_phase) - 2.582 * math.sin(q.life_time * 200.54 - 13.85 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col2": {
+                    "rotation": [
+                        0,
+                        "3.284 * math.sin(q.life_time * 200.54 - 69.23 + v.flag_phase) - 2.933 * math.sin(q.life_time * 200.54 - 41.54 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col3": {
+                    "rotation": [
+                        0,
+                        "3.635 * math.sin(q.life_time * 200.54 - 96.92 + v.flag_phase) - 3.284 * math.sin(q.life_time * 200.54 - 69.23 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col4": {
+                    "rotation": [
+                        0,
+                        "3.986 * math.sin(q.life_time * 200.54 - 124.62 + v.flag_phase) - 3.635 * math.sin(q.life_time * 200.54 - 96.92 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col5": {
+                    "rotation": [
+                        0,
+                        "4.337 * math.sin(q.life_time * 200.54 - 152.31 + v.flag_phase) - 3.986 * math.sin(q.life_time * 200.54 - 124.62 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col6": {
+                    "rotation": [
+                        0,
+                        "4.688 * math.sin(q.life_time * 200.54 - 180.00 + v.flag_phase) - 4.337 * math.sin(q.life_time * 200.54 - 152.31 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col7": {
+                    "rotation": [
+                        0,
+                        "5.038 * math.sin(q.life_time * 200.54 - 207.69 + v.flag_phase) - 4.688 * math.sin(q.life_time * 200.54 - 180.00 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col8": {
+                    "rotation": [
+                        0,
+                        "5.389 * math.sin(q.life_time * 200.54 - 235.38 + v.flag_phase) - 5.038 * math.sin(q.life_time * 200.54 - 207.69 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col9": {
+                    "rotation": [
+                        0,
+                        "5.740 * math.sin(q.life_time * 200.54 - 263.08 + v.flag_phase) - 5.389 * math.sin(q.life_time * 200.54 - 235.38 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col10": {
+                    "rotation": [
+                        0,
+                        "6.091 * math.sin(q.life_time * 200.54 - 290.77 + v.flag_phase) - 5.740 * math.sin(q.life_time * 200.54 - 263.08 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col11": {
+                    "rotation": [
+                        0,
+                        "6.442 * math.sin(q.life_time * 200.54 - 318.46 + v.flag_phase) - 6.091 * math.sin(q.life_time * 200.54 - 290.77 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col12": {
+                    "rotation": [
+                        0,
+                        "6.793 * math.sin(q.life_time * 200.54 - 346.15 + v.flag_phase) - 6.442 * math.sin(q.life_time * 200.54 - 318.46 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col13": {
+                    "rotation": [
+                        0,
+                        "7.144 * math.sin(q.life_time * 200.54 - 373.85 + v.flag_phase) - 6.793 * math.sin(q.life_time * 200.54 - 346.15 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col14": {
+                    "rotation": [
+                        0,
+                        "7.495 * math.sin(q.life_time * 200.54 - 401.54 + v.flag_phase) - 7.144 * math.sin(q.life_time * 200.54 - 373.85 + v.flag_phase)",
+                        0
+                    ]
+                },
+                "col15": {
+                    "rotation": [
+                        0,
+                        "7.846 * math.sin(q.life_time * 200.54 - 429.23 + v.flag_phase) - 7.495 * math.sin(q.life_time * 200.54 - 401.54 + v.flag_phase)",
+                        0
+                    ]
+                }
+            }
+        },
+        "animation.cyberente.flag.hide": {
+            "loop": true,
+            "bones": {
+                "flag": {
+                    "scale": 0
+                }
+            }
+        }
+    }
+}
