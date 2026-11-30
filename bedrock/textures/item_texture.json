@@ -13,6 +13,12 @@
         },
         "cyberente.cola_potion": {
             "textures": "textures/item/models/cola_potion"
+        },
+        "cyberente.rett_bread": {
+            "textures": "textures/items/bread"
+        },
+        "cyberente.bire_bread": {
+            "textures": "textures/items/bread"
         }
     }
 }

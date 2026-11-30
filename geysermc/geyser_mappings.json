@@ -16,6 +16,16 @@
                 "bedrock_identifier": "cyberente:drill_bread",
                 "model": "cyberente:drill_bread",
                 "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:rett_bread",
+                "model": "cyberente:rett_bread",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:bire_bread",
+                "model": "cyberente:bire_bread",
+                "type": "definition"
             }
         ],
         "minecraft:potion": [
