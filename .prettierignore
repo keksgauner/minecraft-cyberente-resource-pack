@@ -1,2 +1,5 @@
 # Ignore dependency directories
 /node_modules/
+
+# Lockfile wird von pnpm verwaltet
+pnpm-lock.yaml
