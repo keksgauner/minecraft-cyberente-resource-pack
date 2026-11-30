@@ -1,0 +1,42 @@
+# --- OS generated files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Editor / IDE temp files ---
+*.swp
+*.swo
+*.tmp
+*.temp
+*~
+
+# --- VS Code local state ---
+.vscode/*.log
+.vscode/.ropeproject/
+
+# --- IntelliJ / JetBrains ---
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Build / packaging outputs ---
+dist/
+build/
+out/
+release/
+
+# --- Dependency directories ---
+node_modules/
+
+# Pack exports
+*.zip
+

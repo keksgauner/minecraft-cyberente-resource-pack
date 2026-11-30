@@ -1,0 +1,24 @@
+{
+    "json.schemas": [
+        {
+            "fileMatch": ["bedrock/**/*.json"],
+            "url": "https://aexer0e.github.io/bedrock-schema/"
+        },
+        {
+            "fileMatch": ["**/pack.mcmeta"],
+            "url": "https://www.schemastore.org/minecraft-pack-mcmeta.json"
+        },
+        {
+            "fileMatch": ["java/assets/*/items/**/*.json"],
+            "url": "./schemas/java-item-definition.schema.json"
+        },
+        {
+            "fileMatch": ["java/assets/*/models/**/*.json"],
+            "url": "./schemas/java-model.schema.json"
+        },
+        {
+            "fileMatch": ["geysermc/**/*.json"],
+            "url": "./schemas/geysermc-mappings.schema.json"
+        }
+    ]
+}

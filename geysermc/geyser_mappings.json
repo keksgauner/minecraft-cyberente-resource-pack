@@ -1,33 +1,38 @@
 {
-    "format_version": "1",
+    "format_version": 2,
     "items": {
         "minecraft:bread": [
             {
-                "name": "gmdl_1bd15a5",
-                "allow_offhand": true,
-                "icon": "gmdl_1bd15a5",
-                "custom_model_data": 1
+                "bedrock_identifier": "cyberente:half_bread",
+                "model": "cyberente:half_bread",
+                "type": "definition"
             },
             {
-                "name": "gmdl_c5fbc08",
-                "allow_offhand": true,
-                "icon": "gmdl_c5fbc08",
-                "custom_model_data": 2
+                "bedrock_identifier": "cyberente:quarter_bread",
+                "model": "cyberente:quarter_bread",
+                "type": "definition"
             },
             {
-                "name": "gmdl_936c4f9",
-                "allow_offhand": true,
-                "icon": "gmdl_936c4f9",
-                "custom_model_data": 4
+                "bedrock_identifier": "cyberente:drill_bread",
+                "model": "cyberente:drill_bread",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:rett_bread",
+                "model": "cyberente:rett_bread",
+                "type": "definition"
+            },
+            {
+                "bedrock_identifier": "cyberente:bire_bread",
+                "model": "cyberente:bire_bread",
+                "type": "definition"
             }
         ],
         "minecraft:potion": [
             {
-                "name": "gmdl_08e172f",
-                "allow_offhand": true,
-                "icon": "gmdl_08e172f",
-                "frame": 0,
-                "custom_model_data": 1
+                "bedrock_identifier": "cyberente:cola_potion",
+                "model": "cyberente:cola_potion",
+                "type": "definition"
             }
         ]
     }

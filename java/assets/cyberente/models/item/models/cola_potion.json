@@ -1,6 +1,5 @@
 {
     "credit": "Made with Blockbench",
-    "parent": "potion",
     "textures": {
         "0": "block/tinted_glass",
         "1": "block/red_stained_glass",

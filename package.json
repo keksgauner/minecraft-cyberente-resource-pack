@@ -1,0 +1,38 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "name": "minecraft-cyberente-resource-pack",
+    "version": "2.0.0",
+    "description": "Minecraft Resource Pack für den privaten CyberEnte-Server (Java & Bedrock Edition)",
+    "scripts": {
+        "test": "pnpm run validate:json",
+        "format": "prettier . --write --ignore-unknown",
+        "format:check": "prettier . --check --ignore-unknown",
+        "validate:json": "pnpm run validate:geyser && pnpm run validate:items && pnpm run validate:models",
+        "validate:geyser": "ajv validate -s schemas/geysermc-mappings.schema.json -d \"geysermc/**/*.json\" --spec=draft7",
+        "validate:items": "ajv validate -s schemas/java-item-definition.schema.json -d \"java/assets/*/items/**/*.json\" --spec=draft7",
+        "validate:models": "ajv validate -s schemas/java-model.schema.json -d \"java/assets/*/models/**/*.json\" --spec=draft7"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/keksgauner/minecraft-cyberente-resource-pack.git"
+    },
+    "author": "KeksGauner",
+    "contributors": [
+        "CyberEnte"
+    ],
+    "license": "MIT",
+    "bugs": {
+        "url": "https://github.com/keksgauner/minecraft-cyberente-resource-pack/issues"
+    },
+    "homepage": "https://github.com/keksgauner/minecraft-cyberente-resource-pack#readme",
+    "devDependencies": {
+        "ajv-cli": "^5.0.0",
+        "ajv-formats": "^3.0.1",
+        "prettier": "^3.10.1"
+    },
+    "engines": {
+        "node": ">=v22.11.0",
+        "pnpm": ">=10.15.0"
+    },
+    "packageManager": "pnpm@10.17.1"
+}
