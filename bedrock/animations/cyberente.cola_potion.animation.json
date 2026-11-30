@@ -5,11 +5,12 @@
             "loop": true,
             "bones": {
                 "geyser_custom_x": {
-                    "rotation": [0.5, 0, 0],
-                    "position": [1.5, 4.5, 1]
+                    "rotation": [-75, 0, 0],
+                    "position": [0, 1.5, 0.5],
+                    "scale": [0.55, 0.55, 0.55]
                 },
                 "geyser_custom_y": {
-                    "rotation": [0, 0, 0]
+                    "rotation": [0, -45, 0]
                 },
                 "geyser_custom_z": {
                     "rotation": [0, 0, 0]
@@ -24,7 +25,15 @@
             "loop": true,
             "bones": {
                 "geyser_custom_x": {
-                    "position": [2.5, 7.25, -1.25]
+                    "rotation": [-75, 0, 0],
+                    "position": [0, 1.5, 0.5],
+                    "scale": [0.55, 0.55, 0.55]
+                },
+                "geyser_custom_y": {
+                    "rotation": [0, 45, 0]
+                },
+                "geyser_custom_z": {
+                    "rotation": [0, 0, 0]
                 },
                 "geyser_custom": {
                     "rotation": [90, 0, 0],
@@ -36,8 +45,15 @@
             "loop": true,
             "bones": {
                 "geyser_custom_x": {
+                    "rotation": [0, 0, 0],
                     "position": [0, 8.90625, 0],
-                    "scale": 0.625
+                    "scale": [0.625, 0.625, 0.625]
+                },
+                "geyser_custom_y": {
+                    "rotation": [0, 0, 0]
+                },
+                "geyser_custom_z": {
+                    "rotation": [0, 0, 0]
                 },
                 "geyser_custom": {
                     "position": [0, 19.9, 0]
@@ -47,28 +63,42 @@
         "animation.cyberente.cola_potion.firstperson_main_hand": {
             "loop": true,
             "bones": {
+                "geyser_custom_x": {
+                    "rotation": [0, 0, 0],
+                    "position": [0, 1, 0],
+                    "scale": [0.55, 0.55, 0.55]
+                },
+                "geyser_custom_y": {
+                    "rotation": [0, -45, 0]
+                },
+                "geyser_custom_z": {
+                    "rotation": [0, 0, 0]
+                },
                 "geyser_custom": {
                     "rotation": [90, 60, -40],
                     "position": [4, 10, 4],
                     "scale": 1.5
-                },
-                "geyser_custom_x": {
-                    "position": [0, 6.25, 0],
-                    "rotation": [0.1, 0.1, 0.1]
                 }
             }
         },
         "animation.cyberente.cola_potion.firstperson_off_hand": {
             "loop": true,
             "bones": {
+                "geyser_custom_x": {
+                    "rotation": [0, 0, 0],
+                    "position": [0, 1, 0],
+                    "scale": [0.55, 0.55, 0.55]
+                },
+                "geyser_custom_y": {
+                    "rotation": [0, 45, 0]
+                },
+                "geyser_custom_z": {
+                    "rotation": [0, 0, 0]
+                },
                 "geyser_custom": {
                     "rotation": [90, 60, -40],
                     "position": [4, 10, 4],
                     "scale": 1.5
-                },
-                "geyser_custom_x": {
-                    "position": [0, 5.75, 0],
-                    "rotation": [0.1, 0.1, 0.1]
                 }
             }
         },

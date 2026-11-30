@@ -21,7 +21,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`tools/`** – Generatoren: `generate-car.py` (Auto), `generate-flags.py` (Flaggen)
+- 📁 **`tools/`** – Generatoren: `generate-car.py` (Auto), `generate-cola.py` (Cola-Flasche), `generate-flags.py` (Flaggen)
 
 ---
 
@@ -36,6 +36,18 @@ python3 tools/generate-car.py && pnpm format
 ```
 
 Die Maße stammen aus `vehicles/CarModel.java` im Plugin. Sitzt das Auto auf Bedrock zu hoch oder zu tief, `BEDROCK_Y_OFFSET` im Skript anpassen und neu erzeugen.
+
+### 🥤 Cola
+
+Die Cola ist ein Trank (`minecraft:potion`) mit dem Item-Modell `cyberente:cola_potion`. Sie sieht aus wie eine klassische Kontur-Glasflasche: roter Kronkorken, schlanker Hals aus grünlichem Glas, gerippter Körper mit Taille und breitem Bauch, dunkle Cola und ein rotes Etikett mit weißer Welle (ohne Schriftzug oder Logo). Java zeigt das 3D-Modell überall, auch im Inventar; Bedrock zeigt es in der Hand und auf dem Kopf (Attachable) und im Inventar ein 16×16-Icon.
+
+Modell, Farbpalette, Bedrock-Geometrie, Animationen, Attachable und Icon werden erzeugt, nicht von Hand bearbeitet:
+
+```sh
+python3 tools/generate-cola.py && pnpm format
+```
+
+Die Form steht als Liste von Schichten (`PROFILE`) im Skript, die Lage in Hand, Inventar usw. in `DISPLAY`; die Bedrock-Animationen werden daraus umgerechnet.
 
 ### 🏳️ Flaggen
 
