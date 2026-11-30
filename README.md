@@ -19,7 +19,7 @@
 - 📁 **`bedrock/`** – Texturenpack für **Minecraft Bedrock Edition**
 - 📁 **`geysermc/`** – Item-Mappings (Format v2) für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
-- 📁 **`java/`** – Texturenpack für **Minecraft Java Edition** (ab 1.21.4)
+- 📁 **`java/`** – Texturenpack für **Minecraft Java Edition** (1.21.4 bis 26.3)
 - 📁 **`schemas/`** – JSON-Schemas zur Validierung von Items, Modellen und Mappings
 
 ---
@@ -56,5 +56,6 @@ pnpm run format     # Formatierung mit Prettier
 ### 🚀 Release erstellen
 
 1. Version in `package.json` und `bedrock/manifest.json` anheben
-2. Tag pushen, z. B. `git tag v2.0.0 && git push origin v2.0.0`
+2. Tag pushen, z. B. `git tag v2.0.0 && git push origin v2.0.0` \
+   Der Tag muss genau zur Version passen (`v` davor ist optional), sonst bricht der Release ab
 3. GitHub Actions baut Java-`.zip`, Bedrock-`.mcpack` und hängt die `geyser_mappings.json` an den Release (inkl. SHA-1)

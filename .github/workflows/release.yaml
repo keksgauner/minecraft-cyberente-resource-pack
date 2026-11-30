@@ -15,6 +15,19 @@ jobs:
             - name: Checkout Repository
               uses: actions/checkout@v4
 
+            - name: Check Version
+              run: |
+                  tag="${GITHUB_REF_NAME#v}"
+                  pkg=$(node -p "require('./package.json').version")
+                  mf=$(node -p "const m = require('./bedrock/manifest.json'); [m.header, ...m.modules].map(x => x.version.join('.')).join(' ')")
+                  echo "Tag: $tag | package.json: $pkg | bedrock/manifest.json: $mf"
+                  for v in $pkg $mf; do
+                      if [ "$v" != "$tag" ]; then
+                          echo "::error::Tag '$GITHUB_REF_NAME' passt nicht zu package.json ($pkg) bzw. bedrock/manifest.json ($mf). Version anheben oder Tag korrigieren."
+                          exit 1
+                      fi
+                  done
+
             - name: Create Zip file
               run: |
                   cd java && zip -r ../minecraft_java.zip . -x ".*" && cd ..
