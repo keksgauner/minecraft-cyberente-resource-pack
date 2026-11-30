@@ -2,8 +2,8 @@
     "pack": {
         "description": "§3Cyber§bEnte §a- §bResource Pack",
         "pack_format": 46,
-        "supported_formats": [46, 55],
+        "supported_formats": [46, 97],
         "min_format": 46,
-        "max_format": 55
+        "max_format": 97
     }
 }
