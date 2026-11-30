@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/github/license/keksgauner/minecraft-cyberente-resource-pack?style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/blob/main/LICENSE)
 
 > 🛠️ Das **CyberEnte-Resource-Pack**!
-> 🍞 Dieses Pack wurde für den privaten CyberEnte-Server entwickelt und bringt eigene Items wie Brote und Cola ins Spiel.
+> 🍞 Dieses Pack wurde für den privaten CyberEnte-Server entwickelt und bringt eigene Items wie Brote, Cola und das Auto (`/vehicle`) ins Spiel.
 
 ---
 
@@ -21,8 +21,21 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
+- 📁 **`tools/`** – Generatoren, z. B. `generate-car.py` für das Auto
 
 ---
+
+### 🚗 Auto
+
+Das Auto gibt es in 12 Farben als Item `cyberente:car_<farbe>` (Basis-Item `minecraft:paper`). Java-Spieler sehen im Spiel weiterhin das Auto aus Block-Displays; das Item-Modell ist dasselbe Auto in halber Größe. Bedrock-Spieler sehen statt der Block-Displays einen unsichtbaren Rüstungsständer, der das Item auf dem Kopf trägt; Geyser zeigt dafür das 3D-Modell (Attachable) an.
+
+Alle Auto-Dateien werden erzeugt, nicht von Hand bearbeitet:
+
+```sh
+python3 tools/generate-car.py && pnpm format
+```
+
+Die Maße stammen aus `vehicles/CarModel.java` im Plugin. Sitzt das Auto auf Bedrock zu hoch oder zu tief, `BEDROCK_Y_OFFSET` im Skript anpassen und neu erzeugen.
 
 ### 📥 Download (Java Edition)
 

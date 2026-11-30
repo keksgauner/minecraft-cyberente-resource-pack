@@ -19,6 +19,42 @@
         },
         "cyberente.bire_bread": {
             "textures": "textures/items/bread"
+        },
+        "cyberente.car_red": {
+            "textures": "textures/item/car/car_red"
+        },
+        "cyberente.car_blue": {
+            "textures": "textures/item/car/car_blue"
+        },
+        "cyberente.car_light_blue": {
+            "textures": "textures/item/car/car_light_blue"
+        },
+        "cyberente.car_green": {
+            "textures": "textures/item/car/car_green"
+        },
+        "cyberente.car_yellow": {
+            "textures": "textures/item/car/car_yellow"
+        },
+        "cyberente.car_orange": {
+            "textures": "textures/item/car/car_orange"
+        },
+        "cyberente.car_purple": {
+            "textures": "textures/item/car/car_purple"
+        },
+        "cyberente.car_pink": {
+            "textures": "textures/item/car/car_pink"
+        },
+        "cyberente.car_black": {
+            "textures": "textures/item/car/car_black"
+        },
+        "cyberente.car_white": {
+            "textures": "textures/item/car/car_white"
+        },
+        "cyberente.car_gray": {
+            "textures": "textures/item/car/car_gray"
+        },
+        "cyberente.car_cyan": {
+            "textures": "textures/item/car/car_cyan"
         }
     }
 }
