@@ -4,7 +4,7 @@ Generate bedrock/font/glyph_E2.png from the Java font definitions in
 java/assets/minecraft/font/default.json.
 
 The Bedrock glyph page is a 2560x2560 RGBA atlas divided into a 16x16 grid.
-Each 160x160 cell corresponds to Unicode character U+E2XX where
+Each 160x160 cell corresponds to Unicode character \\uE2XX where
   col = XX & 0x0F  (lower nibble)
   row = XX >> 4    (upper nibble)
 
@@ -172,7 +172,7 @@ def main() -> None:
             info = glyphs[xx]
             src_path = resolve_java_texture(info["file_ref"])
             if src_path is None:
-                print(f"  [WARN] U+E2{xx:02X}: source not found: {info['file_ref']}")
+                print(f"  [WARN] \\uE2{xx:02X}: source not found: {info['file_ref']}")
                 continue
 
             src_w, src_h = get_image_dimensions(src_path)
@@ -192,7 +192,7 @@ def main() -> None:
                 next_canvas,
             )
             canvas = next_canvas
-            print(f"  U+E2{xx:02X} → cell ({dest_col},{dest_row}) from {os.path.basename(src_path)} row={info['img_row']} col={info['img_col']}")
+            print(f"  \\uE2{xx:02X} → cell ({dest_col},{dest_row}) from {os.path.basename(src_path)} row={info['img_row']} col={info['img_col']}")
 
         shutil.copy2(canvas, OUTPUT)
 

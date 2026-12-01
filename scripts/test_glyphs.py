@@ -7,7 +7,7 @@ vorhandenes Bild zeigen, das Bild muss sich sauber in die Zeichen-Zellen teilen 
 kein Zeichen darf doppelt vergeben sein.
 
 Bedrock: bedrock/font/glyph_E2.png (erzeugt von scripts/generate_glyph_e2.py) – für jedes
-Zeichen U+E200–U+E2FF aus der Java-Font muss die passende Zelle etwas enthalten, alle anderen
+Zeichen \\uE200–\\uE2FF aus der Java-Font muss die passende Zelle etwas enthalten, alle anderen
 Zellen müssen leer sein. Schlägt das fehl, wurde vergessen, ``pnpm run generate:glyphs``
 auszuführen.
 
@@ -120,8 +120,11 @@ def resolve_texture(file_ref: str) -> Path:
 
 
 def check_java_font() -> set[int]:
-    """Prüft default.json und liefert alle vergebenen Zeichen U+E200–U+E2FF."""
-    font = json.loads(FONT_JSON.read_text(encoding="utf-8"))
+    """Prüft default.json und liefert alle vergebenen Zeichen \\uE200–\\uE2FF."""
+    text = FONT_JSON.read_text(encoding="utf-8")
+    for ch in sorted({c for c in text if ord(c) > 0x7E}):
+        error(f"default.json enthält das Zeichen \\u{ord(ch):04X} direkt – als \\u{ord(ch):04X} schreiben, damit der Code sichtbar bleibt")
+    font = json.loads(text)
     seen: dict[int, str] = {}
     for index, provider in enumerate(font.get("providers", [])):
         if provider.get("type") != "bitmap":
@@ -157,12 +160,12 @@ def check_java_font() -> set[int]:
                 if code == 0:  # Platzhalter für leere Zellen
                     continue
                 if code in seen:
-                    error(f"U+{code:04X} ist doppelt vergeben: {seen[code]} und {provider.get('file')}")
+                    error(f"\\u{code:04X} ist doppelt vergeben: {seen[code]} und {provider.get('file')}")
                 seen[code] = provider.get("file", "?")
                 if not 0xE000 <= code <= 0xF8FF:
-                    warn(f"U+{code:04X} liegt nicht im Private-Use-Bereich und überschreibt ein normales Zeichen")
+                    warn(f"\\u{code:04X} liegt nicht im Private-Use-Bereich und überschreibt ein normales Zeichen")
                 elif not PAGE_START <= code <= PAGE_END:
-                    warn(f"U+{code:04X} liegt außerhalb von U+E200–U+E2FF – Bedrock-Spieler sehen es nicht")
+                    warn(f"\\u{code:04X} liegt außerhalb von \\uE200–\\uE2FF – Bedrock-Spieler sehen es nicht")
     return {code for code in seen if PAGE_START <= code <= PAGE_END}
 
 
@@ -193,9 +196,9 @@ def check_bedrock_page(expected: set[int]) -> None:
         code = PAGE_START + xx
         has_pixels = filled[xx >> 4][xx & 0x0F]
         if code in expected and not has_pixels:
-            error(f"U+{code:04X}: Zelle in glyph_E2.png ist leer – 'pnpm run generate:glyphs' ausführen")
+            error(f"\\u{code:04X}: Zelle in glyph_E2.png ist leer – 'pnpm run generate:glyphs' ausführen")
         elif code not in expected and has_pixels:
-            error(f"U+{code:04X}: Zelle in glyph_E2.png ist belegt, das Zeichen fehlt aber in default.json – neu erzeugen")
+            error(f"\\u{code:04X}: Zelle in glyph_E2.png ist belegt, das Zeichen fehlt aber in default.json – neu erzeugen")
 
 
 def main() -> int:
@@ -207,7 +210,7 @@ def main() -> int:
     else:
         expected = check_java_font()
         check_bedrock_page(expected)
-        print(f"{len(expected)} Glyphen im Bereich U+E200–U+E2FF geprüft.")
+        print(f"{len(expected)} Glyphen im Bereich \\uE200–\\uE2FF geprüft.")
 
     for message in warnings:
         print(f"[WARNUNG] {message}")
