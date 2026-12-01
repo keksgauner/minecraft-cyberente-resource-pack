@@ -1,0 +1,11 @@
+{
+    "providers": [
+        {
+            "type": "bitmap",
+            "file": "cyberente:font/test/test_tag.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": [""]
+        }
+    ]
+}
