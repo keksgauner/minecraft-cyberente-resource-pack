@@ -3,12 +3,18 @@
 Generate bedrock/font/glyph_E2.png from the Java font definitions in
 java/assets/minecraft/font/default.json.
 
-The Bedrock glyph page is a 1200x1200 RGBA atlas divided into a 16x16 grid.
-Each 75x75 cell corresponds to Unicode character U+E2XX where
+The Bedrock glyph page is a 2560x2560 RGBA atlas divided into a 16x16 grid.
+Each 160x160 cell corresponds to Unicode character \\uE2XX where
   col = XX & 0x0F  (lower nibble)
   row = XX >> 4    (upper nibble)
 
-Uses ImageMagick (magick) for all image operations.
+Uses ImageMagick for all image operations: ``magick`` (v7) if available,
+otherwise ``convert``/``identify`` (v6, e.g. on Ubuntu).
+
+Only transparent margins are trimmed (a transparent 1px border is added before
+``-trim``), so glyphs with an opaque background such as tags keep their padding.
+
+Run from the repo root: ``pnpm run generate:glyphs`` (check with ``pnpm run test:glyphs``).
 """
 
 import json
@@ -30,6 +36,11 @@ IMG_SIZE = CELL * GRID
 MAX_UPSCALE = 2.0
 MIN_SCALABLE_DIMENSION = 2
 
+if shutil.which("magick"):
+    IM_CONVERT, IM_IDENTIFY = ["magick"], ["magick", "identify"]
+else:  # ImageMagick 6
+    IM_CONVERT, IM_IDENTIFY = ["convert"], ["identify"]
+
 def resolve_java_texture(file_ref: str) -> Optional[str]:
     """Resolve a 'namespace:path' font file reference to an absolute path."""
     ns, rel = file_ref.split(":", 1)
@@ -38,7 +49,7 @@ def resolve_java_texture(file_ref: str) -> Optional[str]:
 
 
 def magick(*args: str) -> None:
-    result = subprocess.run(["magick", *args], capture_output=True, text=True)
+    result = subprocess.run([*IM_CONVERT, *args], capture_output=True, text=True)
     if result.returncode != 0:
         print(f"  [ERROR] magick {' '.join(args[:4])!r}...\n  {result.stderr.strip()}", file=sys.stderr)
         raise RuntimeError("ImageMagick command failed")
@@ -46,7 +57,7 @@ def magick(*args: str) -> None:
 
 def get_image_dimensions(path: str) -> tuple[int, int]:
     result = subprocess.run(
-        ["magick", "identify", "-format", "%wx%h", path],
+        [*IM_IDENTIFY, "-format", "%wx%h", path],
         capture_output=True, text=True, check=True,
     )
     w, h = result.stdout.strip().split("x")
@@ -57,10 +68,11 @@ def get_trimmed_dimensions(src_path: str, crop: tuple[int, int, int, int]) -> tu
     cell_w, cell_h, crop_x, crop_y = crop
     result = subprocess.run(
         [
-            "magick",
+            *IM_CONVERT,
             src_path,
             "-crop", f"{cell_w}x{cell_h}+{crop_x}+{crop_y}",
             "+repage",
+            "-bordercolor", "none", "-border", "1",
             "-trim",
             "+repage",
             "-format", "%wx%h",
@@ -127,6 +139,7 @@ def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
             src_path,
             "-crop", f"{cell_w}x{cell_h}+{crop_x}+{crop_y}",
             "+repage",
+            "-bordercolor", "none", "-border", "1",
             "-trim", "+repage",
             "-filter", "Point",
             "-resize", f"{target_w}x{target_h}!",
@@ -141,6 +154,10 @@ def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
 
 
 def main() -> None:
+    if not os.path.exists(FONT_JSON):
+        print(f"No glyphs defined ({os.path.relpath(FONT_JSON, REPO_ROOT)} missing), nothing to do.")
+        return
+
     with open(FONT_JSON, encoding="utf-8") as f:
         font_data = json.load(f)
 
@@ -155,7 +172,7 @@ def main() -> None:
             info = glyphs[xx]
             src_path = resolve_java_texture(info["file_ref"])
             if src_path is None:
-                print(f"  [WARN] U+E2{xx:02X}: source not found: {info['file_ref']}")
+                print(f"  [WARN] \\uE2{xx:02X}: source not found: {info['file_ref']}")
                 continue
 
             src_w, src_h = get_image_dimensions(src_path)
@@ -175,7 +192,7 @@ def main() -> None:
                 next_canvas,
             )
             canvas = next_canvas
-            print(f"  U+E2{xx:02X} → cell ({dest_col},{dest_row}) from {os.path.basename(src_path)} row={info['img_row']} col={info['img_col']}")
+            print(f"  \\uE2{xx:02X} → cell ({dest_col},{dest_row}) from {os.path.basename(src_path)} row={info['img_row']} col={info['img_col']}")
 
         shutil.copy2(canvas, OUTPUT)
 
