@@ -154,6 +154,10 @@ def composite_glyph(canvas: str, src_path: str, crop: tuple[int, int, int, int],
 
 
 def main() -> None:
+    if not os.path.exists(FONT_JSON):
+        print(f"No glyphs defined ({os.path.relpath(FONT_JSON, REPO_ROOT)} missing), nothing to do.")
+        return
+
     with open(FONT_JSON, encoding="utf-8") as f:
         font_data = json.load(f)
 
