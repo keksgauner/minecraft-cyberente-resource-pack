@@ -4,14 +4,7 @@
 [![License](https://img.shields.io/github/license/keksgauner/minecraft-cyberente-resource-pack?style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/blob/main/LICENSE)
 
 > 🛠️ Das **CyberEnte-Resource-Pack**!
-> 🍞 Dieses Pack wurde für den privaten CyberEnte-Server entwickelt und bringt eigene Items wie Brote, Cola, das Auto (`/vehicle`) und wehende Flaggen für Bedrock ins Spiel.
-
----
-
-## 👥 Autoren
-
-- 🐤 [@CyberEnte](https://www.github.com/cyberente)
-- 🍪 [@KeksGauner](https://www.github.com/keksgauner)
+> 🍞 Dieses Pack wurde für den privaten CyberEnte-Server entwickelt. Dieses Pack wurde exklusiv für den CyberEnte-Server entwickelt, um euer Spielerlebnis auf ein völlig neues Level zu heben.
 
 ---
 
@@ -35,6 +28,15 @@
 2. In den Resourcenpack-Ordner im Minecraft-Verzeichnis verschieben \
    Der Standardpfad ist `%appdata%\.minecraft\resourcepacks`
 3. In Minecraft unter **Optionen → Ressourcenpakete** aktivieren ✅
+
+---
+
+## 👥 Autoren
+
+- 🐤 [@CyberEnte](https://www.github.com/cyberente)
+- 🍪 [@KeksGauner](https://www.github.com/keksgauner)
+
+---
 
 ### ⚠️ Hinweis
 
