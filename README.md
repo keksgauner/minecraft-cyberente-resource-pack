@@ -1,7 +1,7 @@
 # 🦆 CyberEnte-Resource-Pack - Server-Resource-Pack
 
 [![Release](https://img.shields.io/github/v/release/keksgauner/minecraft-cyberente-resource-pack?label=Release&style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/releases)
-[![License](https://img.shields.io/github/license/keksgauner/minecraft-cyberente-resource-pack?style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/keksgauner/minecraft-cyberente-resource-pack?style=for-the-badge)](https://github.com/keksgauner/minecraft-cyberente-resource-pack/blob/master/LICENSE)
 
 > 🛠️ Das **CyberEnte-Resource-Pack**!
 > 🍞 Dieses Pack wurde für den privaten CyberEnte-Server entwickelt. Dieses Pack wurde exklusiv für den CyberEnte-Server entwickelt, um euer Spielerlebnis auf ein völlig neues Level zu heben.
