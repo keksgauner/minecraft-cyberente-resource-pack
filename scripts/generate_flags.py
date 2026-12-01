@@ -48,23 +48,26 @@ WIND_WAVELENGTH = 2.6
 TEXTURE_SIZE = 64
 TEXELS_PER_PIXEL = 4  # Streifen müssen nicht aufs Pixelraster passen (6 Streifen auf 9 Pixel)
 
-CONCRETE = {
-    "white_concrete": (0xCF, 0xD5, 0xD6),
-    "orange_concrete": (0xE0, 0x61, 0x01),
-    "magenta_concrete": (0xA9, 0x30, 0x9F),
-    "light_blue_concrete": (0x24, 0x89, 0xC7),
-    "yellow_concrete": (0xF1, 0xAF, 0x15),
-    "lime_concrete": (0x5E, 0xA9, 0x18),
-    "pink_concrete": (0xD6, 0x65, 0x8F),
-    "gray_concrete": (0x37, 0x3A, 0x3E),
-    "light_gray_concrete": (0x7D, 0x7D, 0x73),
-    "cyan_concrete": (0x15, 0x77, 0x88),
-    "purple_concrete": (0x64, 0x20, 0x9C),
-    "blue_concrete": (0x2D, 0x2F, 0x8F),
-    "brown_concrete": (0x60, 0x3C, 0x20),
-    "green_concrete": (0x49, 0x5B, 0x24),
-    "red_concrete": (0x8E, 0x21, 0x21),
-    "black_concrete": (0x08, 0x0A, 0x0F),
+# Farben der Bedrock-Texturen: die Farbstoff-Farben (DyeColor#getTextureDiffuseColor, wie bei
+# Bannern) statt der Beton-Farben aus dem Plugin. Bedrock schattiert das Attachable deutlich
+# dunkler als Java die Block-Displays, mit Beton-Farben wirkten die Flaggen fast schwarz.
+BEDROCK_COLORS = {
+    "white_concrete": (0xF9, 0xFF, 0xFE),
+    "orange_concrete": (0xF9, 0x80, 0x1D),
+    "magenta_concrete": (0xC7, 0x4E, 0xBD),
+    "light_blue_concrete": (0x3A, 0xB3, 0xDA),
+    "yellow_concrete": (0xFE, 0xD8, 0x3D),
+    "lime_concrete": (0x80, 0xC7, 0x1F),
+    "pink_concrete": (0xF3, 0x8B, 0xAA),
+    "gray_concrete": (0x47, 0x4F, 0x52),
+    "light_gray_concrete": (0x9D, 0x9D, 0x97),
+    "cyan_concrete": (0x16, 0x9C, 0x9C),
+    "purple_concrete": (0x89, 0x32, 0xB8),
+    "blue_concrete": (0x3C, 0x44, 0xAA),
+    "brown_concrete": (0x83, 0x54, 0x32),
+    "green_concrete": (0x5E, 0x7C, 0x16),
+    "red_concrete": (0xB0, 0x2E, 0x26),
+    "black_concrete": (0x1D, 0x1D, 0x21),
 }
 
 ID_PATTERN = re.compile(r"[a-z0-9_]{1,32}")
@@ -95,8 +98,8 @@ def r(value: float) -> float:
 
 def material(name: str) -> str:
     name = name.lower().removeprefix("minecraft:")
-    if name not in CONCRETE:
-        raise ValueError(f"Unbekannte Farbe {name!r}, in CONCRETE ergänzen")
+    if name not in BEDROCK_COLORS:
+        raise ValueError(f"Unbekannte Farbe {name!r}, in BEDROCK_COLORS ergänzen")
     return name
 
 
@@ -126,7 +129,7 @@ def texture(design: dict):
     pixels = [[(0, 0, 0, 0)] * TEXTURE_SIZE for _ in range(TEXTURE_SIZE)]
     for ty in range(height * texels):
         for tx in range(width * texels):
-            rgb = CONCRETE[color((tx + 0.5) / texels, (ty + 0.5) / texels)]
+            rgb = BEDROCK_COLORS[color((tx + 0.5) / texels, (ty + 0.5) / texels)]
             pixels[ty][tx] = (*rgb, 255)
     return width, height, texels, pixels
 
