@@ -5,6 +5,7 @@
             "identifier": "cyberente:car_black",
             "materials": {
                 "default": "entity_alphatest_one_sided",
+                "glass": "entity_alphablend",
                 "enchanted": "entity_alphatest_glint"
             },
             "textures": {
@@ -31,7 +32,7 @@
                 "head": "animation.cyberente.car.head",
                 "hide": "animation.cyberente.car.hide"
             },
-            "render_controllers": ["controller.render.item_default"]
+            "render_controllers": ["controller.render.cyberente.car"]
         }
     }
 }

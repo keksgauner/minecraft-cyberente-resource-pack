@@ -14,7 +14,9 @@ Erzeugt bzw. aktualisiert:
 - bedrock/models/entity/geometry.cyberente.car.geo.json   Geometrie
 - bedrock/animations/cyberente.car.animation.json         Lage auf dem Kopf / ausblenden
 - bedrock/attachables/cyberente.car_<farbe>.json          ein Attachable pro Farbe
-- bedrock/textures/entity/car/car_<farbe>.png             Farbpalette als Textur
+- bedrock/render_controllers/cyberente.car.render_controllers.json
+                                                          Glas halbtransparent, Rest deckend
+- bedrock/textures/entity/car/car_<farbe>.png             Textur-Atlas (16×16 pro Bauteil)
 - bedrock/textures/item/car/car_<farbe>.png               Inventar-Icon
 - bedrock/textures/item_texture.json                      Icon-Einträge cyberente.car_*
 - geysermc/geyser_mappings.json                           Einträge unter minecraft:paper
@@ -77,22 +79,30 @@ JAVA_TEXTURES = {
     "taillight": "minecraft:block/redstone_block",
 }
 
-# Bedrock: Palette 16×16, jede Rolle ein 4×4-Feld (benutzt wird die Mitte 2×2).
+# Bedrock: Atlas 64×32, jedes Bauteil eine 16×16-Kachel, die wie bei Java über die ganze Fläche
+# gestreckt wird. "wheel" ist die Außenseite der Reifen (Felge).
+BEDROCK_TILE = 16
 BEDROCK_SLOTS = {
     "body": (0, 0),
-    "glass": (4, 0),
-    "tire": (8, 0),
-    "trim": (12, 0),
-    "headlight": (0, 4),
-    "taillight": (4, 4),
+    "glass": (16, 0),
+    "tire": (32, 0),
+    "trim": (48, 0),
+    "headlight": (0, 16),
+    "taillight": (16, 16),
+    "wheel": (32, 16),
 }
+BEDROCK_ATLAS = (64, 32)
 BEDROCK_FIXED_COLORS = {
     "glass": (0x9C, 0xC8, 0xDC),
     "tire": (0x14, 0x14, 0x16),
     "trim": (0x9A, 0x9A, 0x94),
     "headlight": (0xF4, 0xF1, 0xD0),
     "taillight": (0xC0, 0x12, 0x12),
+    "wheel": (0xA8, 0xAC, 0xB0),
 }
+# Glas: Deckkraft innen und am Rahmen (0–255). Halbtransparent, damit man den Fahrer sieht.
+GLASS_ALPHA = 80
+GLASS_FRAME_ALPHA = 200
 
 # Java-Elemente dürfen nur von -16 bis 32 reichen, das Auto ist 3,2 Blöcke lang: das Java-Modell
 # ist halb so groß und wird in den Display-Einstellungen wieder vergrößert.
@@ -178,22 +188,25 @@ def java_models() -> None:
 # ---------------------------------------------------------------- Bedrock
 
 
+def bedrock_face(role: str) -> dict:
+    u, v = BEDROCK_SLOTS[role]
+    return {"uv": [u, v], "uv_size": [BEDROCK_TILE, BEDROCK_TILE]}
+
+
 def bedrock_geometry() -> None:
     cubes = []
+    glass = []
     for role, (cx, cy, cz), (sx, sy, sz) in PARTS:
         # Bedrock-Modelle schauen nach -Z (links ist +X): Java-Z spiegeln. X wird mitgespiegelt
         # (Drehung um 180°), das Auto ist links und rechts gleich, man sieht davon nichts.
         origin = [r(-(cx + sx / 2) * 16), r((cy - sy / 2) * 16), r(-(cz + sz / 2) * 16)]
         size = [r(sx * 16), r(sy * 16), r(sz * 16)]
-        u, v = BEDROCK_SLOTS[role]
-        face = {"uv": [u + 1, v + 1], "uv_size": [2, 2]}
-        cubes.append(
-            {
-                "origin": origin,
-                "size": size,
-                "uv": {side: dict(face) for side in ("north", "east", "south", "west", "up", "down")},
-            }
-        )
+        uv = {side: bedrock_face(role) for side in ("north", "east", "south", "west", "up", "down")}
+        if role == "tire" and sy == sz:
+            # Räder: Felge auf den Außenseiten
+            uv["east"] = uv["west"] = bedrock_face("wheel")
+        cube = {"origin": origin, "size": size, "uv": uv}
+        (glass if role == "glass" else cubes).append(cube)
 
     geometry = {
         "format_version": "1.16.0",
@@ -201,8 +214,8 @@ def bedrock_geometry() -> None:
             {
                 "description": {
                     "identifier": "geometry.cyberente.car",
-                    "texture_width": 16,
-                    "texture_height": 16,
+                    "texture_width": BEDROCK_ATLAS[0],
+                    "texture_height": BEDROCK_ATLAS[1],
                     "visible_bounds_width": 5,
                     "visible_bounds_height": 4,
                     "visible_bounds_offset": [0, 1, 0],
@@ -214,6 +227,8 @@ def bedrock_geometry() -> None:
                         "pivot": [0, 0, 0],
                     },
                     {"name": "car_body", "parent": "car", "pivot": [0, 0, 0], "cubes": cubes},
+                    # Eigener Knochen: bekommt im Render-Controller das halbtransparente Material
+                    {"name": "car_glass", "parent": "car", "pivot": [0, 0, 0], "cubes": glass},
                 ],
             }
         ],
@@ -243,7 +258,11 @@ def bedrock_geometry() -> None:
             "minecraft:attachable": {
                 "description": {
                     "identifier": f"cyberente:car_{color}",
-                    "materials": {"default": "entity_alphatest_one_sided", "enchanted": "entity_alphatest_glint"},
+                    "materials": {
+                        "default": "entity_alphatest_one_sided",
+                        "glass": "entity_alphablend",
+                        "enchanted": "entity_alphatest_glint",
+                    },
                     "textures": {
                         "default": f"textures/entity/car/car_{color}",
                         "enchanted": "textures/misc/enchanted_item_glint",
@@ -257,53 +276,135 @@ def bedrock_geometry() -> None:
                         "head": "animation.cyberente.car.head",
                         "hide": "animation.cyberente.car.hide",
                     },
-                    "render_controllers": ["controller.render.item_default"],
+                    "render_controllers": ["controller.render.cyberente.car"],
                 }
             },
         }
         write_json(ROOT / f"bedrock/attachables/cyberente.car_{color}.json", attachable)
 
+    controllers = {
+        "format_version": "1.10.0",
+        "render_controllers": {
+            "controller.render.cyberente.car": {
+                "geometry": "Geometry.default",
+                "materials": [{"*": "Material.default"}, {"car_glass": "Material.glass"}],
+                "textures": ["Texture.default"],
+            }
+        },
+    }
+    write_json(ROOT / "bedrock/render_controllers/cyberente.car.render_controllers.json", controllers)
+
+
+def noise(x: int, y: int, seed: int) -> float:
+    """Feste Pseudo-Zufallszahl 0..1 pro Pixel (gleiche Ausgabe bei jedem Lauf)."""
+    n = (x * 374761393 + y * 668265263 + seed * 1442695041) & 0xFFFFFFFF
+    n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
+    return ((n ^ (n >> 16)) & 0xFFFF) / 0xFFFF
+
+
+def shade(rgb, factor: float, alpha: int = 255) -> tuple:
+    return (*(max(0, min(255, round(c * factor))) for c in rgb), alpha)
+
+
+def tile(role: str, rgb) -> list:
+    """16×16-Kachel eines Bauteils als Zeilen von (r, g, b, a)."""
+    n = BEDROCK_TILE
+    last = n - 1
+    rows = []
+    for y in range(n):
+        row = []
+        for x in range(n):
+            grain = noise(x, y, len(role))
+            edge = x in (0, last) or y in (0, last)
+            if role in ("body", "trim"):
+                # Lack bzw. Beton: leichtes Korn, Ränder etwas dunkler, oben ein heller Streifen
+                factor = 0.94 + grain * 0.1
+                if edge:
+                    factor *= 0.82
+                elif y == 1:
+                    factor *= 1.12
+                row.append(shade(rgb, factor))
+            elif role == "glass":
+                # Getöntes Glas wie Buntglas: Rahmen deckender, zwei helle Spiegelungen
+                if edge:
+                    row.append(shade(rgb, 0.85, GLASS_FRAME_ALPHA))
+                elif x - y in (3, 4) or x - y == -6:
+                    row.append(shade(rgb, 1.25, GLASS_ALPHA + 60))
+                else:
+                    row.append(shade(rgb, 1.0, GLASS_ALPHA))
+            elif role == "tire":
+                # Profil: dunkle Querrillen
+                factor = 0.8 + grain * 0.4
+                if y % 4 == 1:
+                    factor *= 0.55
+                row.append(shade(rgb, factor))
+            elif role == "wheel":
+                # Reifen außen, Felge mit Nabe in der Mitte
+                dx, dy = x - 7.5, y - 7.5
+                dist = (dx * dx + dy * dy) ** 0.5
+                if dist > 7.2:
+                    row.append(shade(BEDROCK_FIXED_COLORS["tire"], 0.7))
+                elif dist > 4.6:
+                    row.append(shade(BEDROCK_FIXED_COLORS["tire"], 0.9 + grain * 0.4))
+                elif dist > 1.6:
+                    spoke = abs(dx) < 0.9 or abs(dy) < 0.9
+                    row.append(shade(rgb, 1.08 if spoke else 0.8))
+                else:
+                    row.append(shade(rgb, 0.6))
+            else:
+                # Lichter: heller Kern, dunklerer Rand
+                dx, dy = abs(x - 7.5) / 7.5, abs(y - 7.5) / 7.5
+                factor = 1.15 - 0.35 * max(dx, dy) + grain * 0.06
+                row.append(shade(rgb, 0.7 if edge else factor))
+        rows.append(row)
+    return rows
+
 
 def bedrock_textures() -> None:
+    width, height = BEDROCK_ATLAS
     for color, rgb in COLORS.items():
         palette = dict(BEDROCK_FIXED_COLORS, body=rgb)
-        pixels = [[(0, 0, 0, 0)] * 16 for _ in range(16)]
+        pixels = [[(0, 0, 0, 0)] * width for _ in range(height)]
         for role, (u, v) in BEDROCK_SLOTS.items():
-            for y in range(v, v + 4):
-                for x in range(u, u + 4):
-                    pixels[y][x] = (*palette[role], 255)
-        write_png(ROOT / f"bedrock/textures/entity/car/car_{color}.png", 16, 16, pixels)
+            for y, row in enumerate(tile(role, palette[role])):
+                pixels[v + y][u : u + BEDROCK_TILE] = row
+        write_png(ROOT / f"bedrock/textures/entity/car/car_{color}.png", width, height, pixels)
         write_png(ROOT / f"bedrock/textures/item/car/car_{color}.png", 16, 16, icon(rgb))
 
 
 def icon(body) -> list:
-    """Kleines Auto von der Seite, Front rechts."""
+    """Kleines Auto von der Seite, Front rechts, mit Licht oben und Schatten unten."""
     clear = (0, 0, 0, 0)
     colors = {
         ".": clear,
-        "B": (*body, 255),
-        "G": (*BEDROCK_FIXED_COLORS["glass"], 255),
-        "T": (*BEDROCK_FIXED_COLORS["tire"], 255),
-        "H": (*BEDROCK_FIXED_COLORS["headlight"], 255),
-        "L": (*BEDROCK_FIXED_COLORS["taillight"], 255),
-        "S": (*BEDROCK_FIXED_COLORS["trim"], 255),
+        "O": shade(body, 0.45),
+        "B": shade(body, 1.0),
+        "b": shade(body, 1.3),
+        "D": shade(body, 0.7),
+        "G": shade(BEDROCK_FIXED_COLORS["glass"], 1.0),
+        "g": shade(BEDROCK_FIXED_COLORS["glass"], 1.25),
+        "T": shade(BEDROCK_FIXED_COLORS["tire"], 1.0),
+        "R": shade(BEDROCK_FIXED_COLORS["wheel"], 1.0),
+        "H": shade(BEDROCK_FIXED_COLORS["headlight"], 1.0),
+        "L": shade(BEDROCK_FIXED_COLORS["taillight"], 1.0),
+        "S": shade(BEDROCK_FIXED_COLORS["trim"], 1.0),
     }
     rows = [
         "................",
         "................",
         "................",
-        "................",
-        "....BBBBBB......",
-        "...BGGGBGGB.....",
-        "...BGGGBGGGB....",
-        ".BBBBBBBBBBBBBB.",
-        ".LBBBBBBBBBBBBH.",
-        ".BBBBBBBBBBBBBB.",
-        ".SSTTSSSSSSTTSS.",
-        "...TT......TT...",
-        "................",
-        "................",
-        "................",
+        "....OOOOOO......",
+        "...ObbbbbbO.....",
+        "..ObGgGBgGGO....",
+        "..OBGGgBGgGGO...",
+        "OOOBBBBBBBBBBOO.",
+        "ObbbbbbbbbbbbbbO",
+        "OLBBBBBBBBBBBBHO",
+        "ODDTTTTDDDTTTTDO",
+        "OSTTRRTTSTTRRTTO",
+        ".OTRRRRTOTRRRRTO",
+        "..TTRRTT.TTRRTT.",
+        "...TTTT...TTTT..",
         "................",
     ]
     return [[colors[c] for c in row] for row in rows]

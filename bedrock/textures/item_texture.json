@@ -15,10 +15,10 @@
             "textures": "textures/item/models/cola_potion"
         },
         "cyberente.rett_bread": {
-            "textures": "textures/items/bread"
+            "textures": "textures/item/breads/rett_bread"
         },
         "cyberente.bire_bread": {
-            "textures": "textures/items/bread"
+            "textures": "textures/item/breads/bire_bread"
         },
         "cyberente.car_red": {
             "textures": "textures/item/car/car_red"

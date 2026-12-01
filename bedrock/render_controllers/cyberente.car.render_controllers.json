@@ -1,0 +1,17 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.cyberente.car": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                },
+                {
+                    "car_glass": "Material.glass"
+                }
+            ],
+            "textures": ["Texture.default"]
+        }
+    }
+}
