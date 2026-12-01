@@ -15,7 +15,8 @@ Erzeugt bzw. aktualisiert:
 - bedrock/models/entity/geometry.cyberente.flags.geo.json   eine Geometrie pro Flagge
 - bedrock/animations/cyberente.flags.animation.json         Wehen (pro Flaggenbreite)
 - bedrock/attachables/cyberente.flag_<id>.json              ein Attachable pro Flagge
-- bedrock/textures/entity/flags/<id>.png                    Flaggenbild
+- bedrock/textures/entity/flags/<id>.png                    Flaggenbild fürs Modell (Alpha = Leuchten)
+- bedrock/textures/item/flags/<id>.png                      Flaggenbild fürs Inventar-Icon (deckend)
 - bedrock/textures/item_texture.json                        Icon-Einträge cyberente.flag_*
 - geysermc/geyser_mappings.json                             Einträge unter minecraft:paper
 
@@ -70,6 +71,12 @@ BEDROCK_COLORS = {
     "black_concrete": (0x1D, 0x1D, 0x21),
 }
 
+# Leuchten des Tuchs: Das Material entity_emissive_alpha nimmt den Alphakanal als Maske – 255 =
+# normal beleuchtet, 0 = leuchtet voll. Bedrock schattiert das Tuch (senkrechte Fläche am
+# Rüstungsständer) so stark, dass die Flaggen auch mit hellen Farben dunkel wirkten; ein Teil
+# Eigenleuchten gleicht das aus. Nachts leuchtet die Flagge dadurch leicht.
+EMISSIVE_ALPHA = 150
+
 ID_PATTERN = re.compile(r"[a-z0-9_]{1,32}")
 
 
@@ -121,7 +128,7 @@ def picture(design: dict):
     return width, height, lambda x, y: colors[int(x) * len(colors) // width]
 
 
-def texture(design: dict):
+def texture(design: dict, alpha: int = 255):
     width, height, color = picture(design)
     texels = min(TEXELS_PER_PIXEL, TEXTURE_SIZE // width, TEXTURE_SIZE // height)
     if texels < 1:
@@ -130,7 +137,7 @@ def texture(design: dict):
     for ty in range(height * texels):
         for tx in range(width * texels):
             rgb = BEDROCK_COLORS[color((tx + 0.5) / texels, (ty + 0.5) / texels)]
-            pixels[ty][tx] = (*rgb, 255)
+            pixels[ty][tx] = (*rgb, alpha)
     return width, height, texels, pixels
 
 
@@ -213,7 +220,7 @@ def attachable(flag_id: str, width: int) -> dict:
         "minecraft:attachable": {
             "description": {
                 "identifier": f"cyberente:flag_{flag_id}",
-                "materials": {"default": "entity_alphatest", "enchanted": "entity_alphatest_glint"},
+                "materials": {"default": "entity_emissive_alpha", "enchanted": "entity_alphatest_glint"},
                 "textures": {
                     "default": f"textures/entity/flags/{flag_id}",
                     "enchanted": "textures/misc/enchanted_item_glint",
@@ -243,8 +250,9 @@ def main() -> None:
 
     for old in (ROOT / "bedrock/attachables").glob("cyberente.flag_*.json"):
         old.unlink()
-    for old in (ROOT / "bedrock/textures/entity/flags").glob("*.png"):
-        old.unlink()
+    for folder in ("entity", "item"):
+        for old in (ROOT / f"bedrock/textures/{folder}/flags").glob("*.png"):
+            old.unlink()
 
     geometries = []
     widths = set()
@@ -252,7 +260,9 @@ def main() -> None:
         if not ID_PATTERN.fullmatch(flag_id):
             raise ValueError(f"Ungültige Flaggen-ID {flag_id!r} (nur a-z, 0-9, _)")
         width, height, texels, pixels = texture(design)
-        write_png(ROOT / f"bedrock/textures/entity/flags/{flag_id}.png", TEXTURE_SIZE, TEXTURE_SIZE, pixels)
+        write_png(ROOT / f"bedrock/textures/item/flags/{flag_id}.png", TEXTURE_SIZE, TEXTURE_SIZE, pixels)
+        _, _, _, glowing = texture(design, EMISSIVE_ALPHA)
+        write_png(ROOT / f"bedrock/textures/entity/flags/{flag_id}.png", TEXTURE_SIZE, TEXTURE_SIZE, glowing)
         geometries.append(geometry(flag_id, width, height, texels))
         write_json(ROOT / f"bedrock/attachables/cyberente.flag_{flag_id}.json", attachable(flag_id, width))
         widths.add(width)
@@ -272,7 +282,7 @@ def main() -> None:
     data = json.loads(path.read_text(encoding="utf-8"))
     textures = {k: v for k, v in data["texture_data"].items() if not k.startswith("cyberente.flag_")}
     for flag_id in designs:
-        textures[f"cyberente.flag_{flag_id}"] = {"textures": f"textures/entity/flags/{flag_id}"}
+        textures[f"cyberente.flag_{flag_id}"] = {"textures": f"textures/item/flags/{flag_id}"}
     data["texture_data"] = textures
     write_json(path, data)
 
