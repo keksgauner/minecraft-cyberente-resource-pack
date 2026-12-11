@@ -15,10 +15,10 @@ Vorbild für die Pack-Regeln: EnderNation `docs/agents/conventions-web.md`, Absc
 
 ## Zielstruktur
 
-| Datei | Inhalt |
-|---|---|
+| Datei                          | Inhalt                                                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
 | `AGENTS.md` (neu, Repo-Wurzel) | Verweis auf die Regeln in `minecraft-cyberente` (GitHub-Link, da das Pack einzeln klonbar ist) und die Pack-Regeln unten |
-| `CLAUDE.md` (neu, Repo-Wurzel) | Ein Verweis auf `AGENTS.md` |
+| `CLAUDE.md` (neu, Repo-Wurzel) | Ein Verweis auf `AGENTS.md`                                                                                              |
 
 Die Pack-Regeln sind kurz; eine eigene `docs/agents/` lohnt sich erst, wenn sie wachsen.
 

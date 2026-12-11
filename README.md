@@ -31,6 +31,19 @@
 
 ---
 
+## 🧹 Formatieren & Prüfen
+
+Voraussetzung: Node >= 22.11 und pnpm (`pnpm install`).
+
+- `pnpm run format` formatiert mit Prettier (4 Leerzeichen, LF), `pnpm run format:check` prüft nur.
+- `pnpm test` führt alle Prüfungen aus:
+    - `validate:json` – Items, Modelle und Geyser-Mappings gegen die Schemas in `schemas/` (`scripts/validate-json.mjs`)
+    - `check:pack` – Version in `package.json` = `bedrock/manifest.json`, Texturen, Eltern-Modelle und Item-Modelle
+      existieren (`scripts/check-pack.mjs`; Flaggen-Modelle erzeugt das Plugin zur Laufzeit)
+    - `test:glyphs` – Glyphen Java/Bedrock (`scripts/test_glyphs.py`)
+
+---
+
 ## 👥 Autoren
 
 - 🐤 [@CyberEnte](https://www.github.com/cyberente)

@@ -4,7 +4,7 @@
     "version": "3.0.2",
     "description": "Minecraft Resource Pack für den privaten CyberEnte-Server (Java & Bedrock Edition)",
     "scripts": {
-        "test": "pnpm run validate:json && pnpm run test:glyphs",
+        "test": "pnpm run validate:json && pnpm run check:pack && pnpm run test:glyphs",
         "test:glyphs": "python3 -I scripts/test_glyphs.py",
         "generate": "pnpm run generate:car && pnpm run generate:cola && pnpm run generate:flags && pnpm run generate:glyphs && pnpm run format",
         "generate:car": "python3 -I scripts/generate_car.py",
@@ -13,10 +13,8 @@
         "generate:glyphs": "python3 -I scripts/generate_glyph_e2.py",
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",
-        "validate:json": "pnpm run validate:geyser && pnpm run validate:items && pnpm run validate:models",
-        "validate:geyser": "ajv validate -s schemas/geysermc-mappings.schema.json -d \"geysermc/**/*.json\" --spec=draft7",
-        "validate:items": "ajv validate -s schemas/java-item-definition.schema.json -d \"java/assets/*/items/**/*.json\" --spec=draft7",
-        "validate:models": "ajv validate -s schemas/java-model.schema.json -d \"java/assets/*/models/**/*.json\" --spec=draft7"
+        "validate:json": "node scripts/validate-json.mjs",
+        "check:pack": "node scripts/check-pack.mjs"
     },
     "repository": {
         "type": "git",
@@ -32,9 +30,8 @@
     },
     "homepage": "https://github.com/keksgauner/minecraft-cyberente-resource-pack#readme",
     "devDependencies": {
-        "ajv-cli": "^5.0.0",
-        "ajv-formats": "^3.0.1",
-        "prettier": "^3.10.1"
+        "ajv": "^8.20.0",
+        "prettier": "^3.10.2"
     },
     "engines": {
         "node": ">=v22.11.0",
