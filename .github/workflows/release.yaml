@@ -1,3 +1,9 @@
+# Release on tag: builds the packs, writes release notes from the conventional
+# commits since the previous tag (git-cliff) and creates the GitHub release
+# with the files, a SHA-1 table and a SHA256SUMS.txt.
+#
+# The same file is used in several repositories. To copy it, only change
+# the `env:` block below.
 name: Create Release on Tag
 
 on:
@@ -5,91 +11,161 @@ on:
         tags:
             - "*"
 
+env:
+    # --- per repository -------------------------------------------------------
+    RELEASE_NAME: CyberEnte-ResourcePack # title: "<RELEASE_NAME> <tag>"
+    ARTIFACTS: | # one glob per line, ! excludes
+        CyberEnte-ResourcePack-Java.zip
+        CyberEnte-ResourcePack-Bedrock.mcpack
+        geysermc/geyser_mappings.json
+    NOTES_HEADER: | # markdown above the changelog
+        ## Installation
+        - **Java:** `CyberEnte-ResourcePack-Java.zip` als `resource-pack` in der `server.properties`, SHA-1 aus der Tabelle unten als `resource-pack-sha1`.
+        - **Bedrock (Geyser):** `CyberEnte-ResourcePack-Bedrock.mcpack` nach `Geyser/packs/`, `geyser_mappings.json` nach `Geyser/custom_mappings/`.
+    # ---------------------------------------------------------------------------
+
+permissions:
+    contents: read
+
 jobs:
     build:
+        name: Build packs
         runs-on: ubuntu-latest
-        permissions:
-            contents: read
-
         steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v4
+            - name: Checkout sources
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
 
-            - name: Check Version
+            - name: Check version
               run: |
                   tag="${GITHUB_REF_NAME#v}"
                   pkg=$(node -p "require('./package.json').version")
                   mf=$(node -p "const m = require('./bedrock/manifest.json'); [m.header, ...m.modules].map(x => x.version.join('.')).join(' ')")
                   echo "Tag: $tag | package.json: $pkg | bedrock/manifest.json: $mf"
                   for v in $pkg $mf; do
-                      if [ "$v" != "$tag" ]; then
-                          echo "::error::Tag '$GITHUB_REF_NAME' passt nicht zu package.json ($pkg) bzw. bedrock/manifest.json ($mf). Version anheben oder Tag korrigieren."
-                          exit 1
-                      fi
+                    if [ "$v" != "$tag" ]; then
+                      echo "::error::Tag '$GITHUB_REF_NAME' passt nicht zu package.json ($pkg) bzw. bedrock/manifest.json ($mf). Version anheben oder Tag korrigieren."
+                      exit 1
+                    fi
                   done
 
-            - name: Create Zip file
+            - name: Create packs
               run: |
-                  cd java && zip -r ../minecraft_java.zip . -x ".*" && cd ..
-                  cd bedrock && zip -r ../minecraft_bedrock.zip . -x ".*" && cd ..
+                  (cd java && zip -r ../CyberEnte-ResourcePack-Java.zip . -x ".*")
+                  (cd bedrock && zip -r ../CyberEnte-ResourcePack-Bedrock.mcpack . -x ".*")
 
-            - name: Rename Zips
-              run: |
-                  mv minecraft_java.zip CyberEnte-ResourcePack-Java.zip
-                  mv minecraft_bedrock.zip CyberEnte-ResourcePack-Bedrock.mcpack
-
-            - name: Archive Release Artifacts
-              uses: actions/upload-artifact@v4
+            - name: Archive release artifacts
+              uses: actions/upload-artifact@v7
               with:
-                  name: minecraft_packs
-                  path: |
-                      CyberEnte-ResourcePack-Java.zip
-                      CyberEnte-ResourcePack-Bedrock.mcpack
-                      geysermc/geyser_mappings.json
+                  name: release-files
+                  path: ${{ env.ARTIFACTS }}
+                  if-no-files-found: error
 
+    # ===== everything below is the same in every repository =====
     release:
+        name: Release
         needs: build
         runs-on: ubuntu-latest
         permissions:
             contents: write
-
         steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v4
-
-            - name: Download Release Artifacts
-              uses: actions/download-artifact@v4
+            - name: Checkout with full history
+              uses: actions/checkout@v7
               with:
-                  name: minecraft_packs
-                  path: packs
+                  fetch-depth: 0
+                  persist-credentials: false
 
-            - name: Compute SHA1 of Java Zip
-              id: sha_java
+            - name: Download release artifacts
+              uses: actions/download-artifact@v8
+              with:
+                  name: release-files
+                  path: downloaded
+
+            - name: Collect files and checksums
               run: |
-                  sha1=$(sha1sum "packs/CyberEnte-ResourcePack-Java.zip" | awk '{ print $1 }')
-                  echo "sha1=$sha1" >> $GITHUB_OUTPUT
+                  mkdir dist
+                  find downloaded -type f -exec cp -t dist/ {} +
+                  cd dist
+                  {
+                    echo '| Datei | SHA-1 |'
+                    echo '| --- | --- |'
+                    for f in *; do
+                      echo "| \`$f\` | \`$(sha1sum -- "$f" | cut -d' ' -f1)\` |"
+                    done
+                  } > "$RUNNER_TEMP/CHECKSUMS.md"
+                  sha256sum -- * > SHA256SUMS.txt
+                  ls -l
 
-            - name: Compute SHA1 of Bedrock Mcpack
-              id: sha_bedrock
+            - name: Write git-cliff config
+              env:
+                  REPO_URL: ${{ github.server_url }}/${{ github.repository }}
               run: |
-                  sha1=$(sha1sum "packs/CyberEnte-ResourcePack-Bedrock.mcpack" | awk '{ print $1 }')
-                  echo "sha1=$sha1" >> $GITHUB_OUTPUT
+                  cat > "$RUNNER_TEMP/cliff.toml" <<'EOF'
+                  [changelog]
+                  body = """
+                  {% for group, commits in commits | group_by(attribute="group") %}
+                  ### {{ group | striptags | trim | upper_first }}
+                  {% for commit in commits %}
+                  - {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | split(pat="\n") | first | trim | upper_first }}\
+                  {% endfor %}
+                  {% endfor %}
+                  {% if previous.version %}
+                  **Alle Änderungen:** [{{ previous.version }}...{{ version }}](@REPO_URL@/compare/{{ previous.version }}...{{ version }})
+                  {% endif %}
+                  """
+                  trim = true
+                  postprocessors = [
+                    { pattern = '\(#(\d+)\)', replace = "([#${1}](@REPO_URL@/pull/${1}))" },
+                  ]
 
-            - name: Create Release
-              uses: softprops/action-gh-release@v2
+                  [git]
+                  conventional_commits = true
+                  filter_unconventional = false
+                  commit_preprocessors = [
+                    { pattern = '\[AI\]\s*', replace = "" },
+                  ]
+                  commit_parsers = [
+                    { message = "^feat", group = "<!-- 0 -->✨ Neue Features" },
+                    { message = "^fix", group = "<!-- 1 -->🐛 Bugfixes" },
+                    { message = "^perf", group = "<!-- 2 -->⚡ Performance" },
+                    { message = "^refactor", group = "<!-- 3 -->♻️ Umbau" },
+                    { message = "^docs", group = "<!-- 4 -->📝 Dokumentation" },
+                    { message = "^test", group = "<!-- 5 -->🧪 Tests" },
+                    { message = "^(chore|ci|build|style)", group = "<!-- 6 -->🧹 Wartung" },
+                    { message = "^Merge", skip = true },
+                    { message = ".*", group = "<!-- 7 -->Sonstiges" },
+                  ]
+                  tag_pattern = "v?[0-9].*"
+                  sort_commits = "oldest"
+                  EOF
+                  sed -i "s|@REPO_URL@|$REPO_URL|g" "$RUNNER_TEMP/cliff.toml"
+
+            - name: Generate changelog
+              uses: orhun/git-cliff-action@v4
+              with:
+                  config: ${{ runner.temp }}/cliff.toml
+                  args: --current --strip header
+              env:
+                  OUTPUT: ${{ runner.temp }}/CHANGES.md
+
+            - name: Compose release notes
+              run: |
+                  {
+                    if [ -n "$NOTES_HEADER" ]; then printf '%s\n\n' "$NOTES_HEADER"; fi
+                    cat "$RUNNER_TEMP/CHANGES.md"
+                    printf '\n\n### Prüfsummen\n\n'
+                    cat "$RUNNER_TEMP/CHECKSUMS.md"
+                  } > "$RUNNER_TEMP/NOTES.md"
+                  cat "$RUNNER_TEMP/NOTES.md"
+
+            - name: Create release
+              uses: softprops/action-gh-release@v3
               with:
                   tag_name: ${{ github.ref_name }}
-                  name: Release ${{ github.ref_name }}
-                  draft: false
-                  prerelease: false
-                  files: |
-                      packs/CyberEnte-ResourcePack-Java.zip
-                      packs/CyberEnte-ResourcePack-Bedrock.mcpack
-                      packs/geysermc/geyser_mappings.json
-                  body: |
-                      This is an automatically generated release.
-
-                      **CyberEnte-ResourcePack-Java.zip SHA-1:** `${{ steps.sha_java.outputs.sha1 }}`
-                      **CyberEnte-ResourcePack-Bedrock.mcpack SHA-1:** `${{ steps.sha_bedrock.outputs.sha1 }}`
-
-                      _Generated by GitHub Actions._
+                  name: ${{ env.RELEASE_NAME }} ${{ github.ref_name }}
+                  # tags with a suffix (v2.0.0-SNAPSHOT, v1.0.0-rc1) are pre-releases
+                  prerelease: ${{ contains(github.ref_name, '-') }}
+                  body_path: ${{ runner.temp }}/NOTES.md
+                  files: dist/*
+                  fail_on_unmatched_files: true
