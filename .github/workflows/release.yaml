@@ -1,19 +1,28 @@
-# Release on tag: builds the packs, writes release notes from the conventional
-# commits since the previous tag (git-cliff) and creates the GitHub release
-# with the files, a SHA-1 table and a SHA256SUMS.txt.
+# Release on tag or on a new version: builds the packs, writes release notes
+# from the conventional commits since the previous tag (git-cliff) and creates
+# the GitHub release with the files, a SHA-1 table and a SHA256SUMS.txt.
+#
+# Triggers:
+# - pushing a tag (by hand)
+# - a push to master (e.g. merging a pull request) whose version has no tag
+#   yet: the release creates the tag v<version> on that commit. Versions with
+#   a suffix (3.1.0-beta) become pre-releases. An existing tag = nothing.
 #
 # The same file is used in several repositories. To copy it, only change
 # the `env:` block below.
-name: Create Release on Tag
+name: Create Release
 
 on:
     push:
         tags:
             - "*"
+        branches:
+            - master
 
 env:
     # --- per repository -------------------------------------------------------
     RELEASE_NAME: CyberEnte-ResourcePack # title: "<RELEASE_NAME> <tag>"
+    VERSION_COMMAND: node -p "require('./package.json').version" # prints the version
     ARTIFACTS: | # one glob per line, ! excludes
         CyberEnte-ResourcePack-Java.zip
         CyberEnte-ResourcePack-Bedrock.mcpack
@@ -28,8 +37,45 @@ permissions:
     contents: read
 
 jobs:
+    # ===== same in every repository: which tag, release or not =====
+    version:
+        name: Version
+        runs-on: ubuntu-latest
+        outputs:
+            tag: ${{ steps.version.outputs.tag }}
+            release: ${{ steps.version.outputs.release }}
+            tagged: ${{ steps.version.outputs.tagged }}
+        steps:
+            - name: Checkout sources
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - name: Tag and whether to release
+              id: version
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  if [ "$GITHUB_REF_TYPE" = tag ]; then
+                    tag="$GITHUB_REF_NAME"; release=true; tagged=true
+                  else
+                    version=$(bash -c "$VERSION_COMMAND" | tr -d '[:space:]')
+                    if [ -z "$version" ]; then echo "::error::No version found ($VERSION_COMMAND)"; exit 1; fi
+                    tag="v$version"; tagged=false
+                    if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --silent 2>/dev/null; then
+                      release=false
+                      echo "Tag $tag exists, no release"
+                    else
+                      release=true
+                      echo "New version: release $tag"
+                    fi
+                  fi
+                  { echo "tag=$tag"; echo "release=$release"; echo "tagged=$tagged"; } >> "$GITHUB_OUTPUT"
+
     build:
         name: Build packs
+        needs: version
+        if: needs.version.outputs.release == 'true'
         runs-on: ubuntu-latest
         steps:
             - name: Checkout sources
@@ -38,14 +84,16 @@ jobs:
                   persist-credentials: false
 
             - name: Check version
+              env:
+                  TAG: ${{ needs.version.outputs.tag }}
               run: |
-                  tag="${GITHUB_REF_NAME#v}"
+                  tag="${TAG#v}"
                   pkg=$(node -p "require('./package.json').version")
                   mf=$(node -p "const m = require('./bedrock/manifest.json'); [m.header, ...m.modules].map(x => x.version.join('.')).join(' ')")
                   echo "Tag: $tag | package.json: $pkg | bedrock/manifest.json: $mf"
                   for v in $pkg $mf; do
                     if [ "$v" != "$tag" ]; then
-                      echo "::error::Tag '$GITHUB_REF_NAME' passt nicht zu package.json ($pkg) bzw. bedrock/manifest.json ($mf). Version anheben oder Tag korrigieren."
+                      echo "::error::Tag '$TAG' passt nicht zu package.json ($pkg) bzw. bedrock/manifest.json ($mf). Version anheben oder Tag korrigieren."
                       exit 1
                     fi
                   done
@@ -65,7 +113,7 @@ jobs:
     # ===== everything below is the same in every repository =====
     release:
         name: Release
-        needs: build
+        needs: [version, build]
         runs-on: ubuntu-latest
         permissions:
             contents: write
@@ -145,7 +193,8 @@ jobs:
               uses: orhun/git-cliff-action@v4
               with:
                   config: ${{ runner.temp }}/cliff.toml
-                  args: --current --strip header
+                  # tag push: the tagged commit; new version: everything since the last tag under the new tag
+                  args: ${{ needs.version.outputs.tagged == 'true' && '--current' || format('--unreleased --tag {0}', needs.version.outputs.tag) }} --strip header
               env:
                   OUTPUT: ${{ runner.temp }}/CHANGES.md
 
@@ -162,10 +211,12 @@ jobs:
             - name: Create release
               uses: softprops/action-gh-release@v3
               with:
-                  tag_name: ${{ github.ref_name }}
-                  name: ${{ env.RELEASE_NAME }} ${{ github.ref_name }}
+                  tag_name: ${{ needs.version.outputs.tag }}
+                  # a new tag is created on this commit
+                  target_commitish: ${{ github.sha }}
+                  name: ${{ env.RELEASE_NAME }} ${{ needs.version.outputs.tag }}
                   # tags with a suffix (v2.0.0-SNAPSHOT, v1.0.0-rc1) are pre-releases
-                  prerelease: ${{ contains(github.ref_name, '-') }}
+                  prerelease: ${{ contains(needs.version.outputs.tag, '-') }}
                   body_path: ${{ runner.temp }}/NOTES.md
                   files: dist/*
                   fail_on_unmatched_files: true
