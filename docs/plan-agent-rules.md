@@ -24,7 +24,8 @@ Die Pack-Regeln sind kurz; eine eigene `docs/agents/` lohnt sich erst, wenn sie 
 
 ## Pack-Regeln (`AGENTS.md`)
 
-- **Releases nur auf Ansage:** Tag `v<version>` löst `release.yaml` aus. Bedrock lädt das Pack nur bei neuer
+- **Releases nur auf Ansage:** Tag `v<version>` löst `release.yaml` aus – ebenso ein Merge auf `master`, dessen
+  Version in `package.json` noch keinen Tag hat (dann erstellt der Workflow Tag und Release; Suffix = Pre-Release). Bedrock lädt das Pack nur bei neuer
   Version neu – jede Änderung, die Spieler sehen sollen, braucht eine neue Version.
 - **Version synchron** in `package.json` **und** `bedrock/manifest.json` (`header` und alle `modules`);
   `release.yaml` prüft das gegen den Tag.
