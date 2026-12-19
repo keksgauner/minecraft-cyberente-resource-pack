@@ -37,102 +37,6 @@
         ],
         "minecraft:paper": [
             {
-                "bedrock_identifier": "cyberente:car_red",
-                "model": "cyberente:car_red",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_blue",
-                "model": "cyberente:car_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_light_blue",
-                "model": "cyberente:car_light_blue",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_green",
-                "model": "cyberente:car_green",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_yellow",
-                "model": "cyberente:car_yellow",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_orange",
-                "model": "cyberente:car_orange",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_purple",
-                "model": "cyberente:car_purple",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_pink",
-                "model": "cyberente:car_pink",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_black",
-                "model": "cyberente:car_black",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_white",
-                "model": "cyberente:car_white",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_gray",
-                "model": "cyberente:car_gray",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
-                "bedrock_identifier": "cyberente:car_cyan",
-                "model": "cyberente:car_cyan",
-                "type": "definition",
-                "bedrock_options": {
-                    "allow_offhand": false
-                }
-            },
-            {
                 "bedrock_identifier": "cyberente:flag_de",
                 "model": "cyberente:flag_de",
                 "type": "definition",
@@ -359,6 +263,486 @@
             {
                 "bedrock_identifier": "cyberente:flag_cy",
                 "model": "cyberente:flag_cy",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_red",
+                "model": "cyberente:car_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_blue",
+                "model": "cyberente:car_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_light_blue",
+                "model": "cyberente:car_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_green",
+                "model": "cyberente:car_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_yellow",
+                "model": "cyberente:car_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_orange",
+                "model": "cyberente:car_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_purple",
+                "model": "cyberente:car_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_pink",
+                "model": "cyberente:car_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_black",
+                "model": "cyberente:car_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_white",
+                "model": "cyberente:car_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_gray",
+                "model": "cyberente:car_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_cyan",
+                "model": "cyberente:car_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_red",
+                "model": "cyberente:car_sports_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_blue",
+                "model": "cyberente:car_sports_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_light_blue",
+                "model": "cyberente:car_sports_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_green",
+                "model": "cyberente:car_sports_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_yellow",
+                "model": "cyberente:car_sports_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_orange",
+                "model": "cyberente:car_sports_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_purple",
+                "model": "cyberente:car_sports_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_pink",
+                "model": "cyberente:car_sports_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_black",
+                "model": "cyberente:car_sports_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_white",
+                "model": "cyberente:car_sports_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_gray",
+                "model": "cyberente:car_sports_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sports_cyan",
+                "model": "cyberente:car_sports_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_red",
+                "model": "cyberente:car_sedan_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_blue",
+                "model": "cyberente:car_sedan_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_light_blue",
+                "model": "cyberente:car_sedan_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_green",
+                "model": "cyberente:car_sedan_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_yellow",
+                "model": "cyberente:car_sedan_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_orange",
+                "model": "cyberente:car_sedan_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_purple",
+                "model": "cyberente:car_sedan_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_pink",
+                "model": "cyberente:car_sedan_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_black",
+                "model": "cyberente:car_sedan_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_white",
+                "model": "cyberente:car_sedan_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_gray",
+                "model": "cyberente:car_sedan_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_sedan_cyan",
+                "model": "cyberente:car_sedan_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_red",
+                "model": "cyberente:car_compact_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_blue",
+                "model": "cyberente:car_compact_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_light_blue",
+                "model": "cyberente:car_compact_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_green",
+                "model": "cyberente:car_compact_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_yellow",
+                "model": "cyberente:car_compact_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_orange",
+                "model": "cyberente:car_compact_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_purple",
+                "model": "cyberente:car_compact_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_pink",
+                "model": "cyberente:car_compact_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_black",
+                "model": "cyberente:car_compact_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_white",
+                "model": "cyberente:car_compact_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_gray",
+                "model": "cyberente:car_compact_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_compact_cyan",
+                "model": "cyberente:car_compact_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_red",
+                "model": "cyberente:car_van_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_blue",
+                "model": "cyberente:car_van_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_light_blue",
+                "model": "cyberente:car_van_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_green",
+                "model": "cyberente:car_van_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_yellow",
+                "model": "cyberente:car_van_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_orange",
+                "model": "cyberente:car_van_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_purple",
+                "model": "cyberente:car_van_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_pink",
+                "model": "cyberente:car_van_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_black",
+                "model": "cyberente:car_van_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_white",
+                "model": "cyberente:car_van_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_gray",
+                "model": "cyberente:car_van_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_van_cyan",
+                "model": "cyberente:car_van_cyan",
                 "type": "definition",
                 "bedrock_options": {
                     "allow_offhand": false

@@ -20,42 +20,6 @@
         "cyberente.bire_bread": {
             "textures": "textures/item/breads/bire_bread"
         },
-        "cyberente.car_red": {
-            "textures": "textures/item/car/car_red"
-        },
-        "cyberente.car_blue": {
-            "textures": "textures/item/car/car_blue"
-        },
-        "cyberente.car_light_blue": {
-            "textures": "textures/item/car/car_light_blue"
-        },
-        "cyberente.car_green": {
-            "textures": "textures/item/car/car_green"
-        },
-        "cyberente.car_yellow": {
-            "textures": "textures/item/car/car_yellow"
-        },
-        "cyberente.car_orange": {
-            "textures": "textures/item/car/car_orange"
-        },
-        "cyberente.car_purple": {
-            "textures": "textures/item/car/car_purple"
-        },
-        "cyberente.car_pink": {
-            "textures": "textures/item/car/car_pink"
-        },
-        "cyberente.car_black": {
-            "textures": "textures/item/car/car_black"
-        },
-        "cyberente.car_white": {
-            "textures": "textures/item/car/car_white"
-        },
-        "cyberente.car_gray": {
-            "textures": "textures/item/car/car_gray"
-        },
-        "cyberente.car_cyan": {
-            "textures": "textures/item/car/car_cyan"
-        },
         "cyberente.flag_de": {
             "textures": "textures/item/flags/de"
         },
@@ -142,6 +106,186 @@
         },
         "cyberente.flag_cy": {
             "textures": "textures/item/flags/cy"
+        },
+        "cyberente.car_red": {
+            "textures": "textures/item/car/car_red"
+        },
+        "cyberente.car_blue": {
+            "textures": "textures/item/car/car_blue"
+        },
+        "cyberente.car_light_blue": {
+            "textures": "textures/item/car/car_light_blue"
+        },
+        "cyberente.car_green": {
+            "textures": "textures/item/car/car_green"
+        },
+        "cyberente.car_yellow": {
+            "textures": "textures/item/car/car_yellow"
+        },
+        "cyberente.car_orange": {
+            "textures": "textures/item/car/car_orange"
+        },
+        "cyberente.car_purple": {
+            "textures": "textures/item/car/car_purple"
+        },
+        "cyberente.car_pink": {
+            "textures": "textures/item/car/car_pink"
+        },
+        "cyberente.car_black": {
+            "textures": "textures/item/car/car_black"
+        },
+        "cyberente.car_white": {
+            "textures": "textures/item/car/car_white"
+        },
+        "cyberente.car_gray": {
+            "textures": "textures/item/car/car_gray"
+        },
+        "cyberente.car_cyan": {
+            "textures": "textures/item/car/car_cyan"
+        },
+        "cyberente.car_sports_red": {
+            "textures": "textures/item/car/car_red"
+        },
+        "cyberente.car_sports_blue": {
+            "textures": "textures/item/car/car_blue"
+        },
+        "cyberente.car_sports_light_blue": {
+            "textures": "textures/item/car/car_light_blue"
+        },
+        "cyberente.car_sports_green": {
+            "textures": "textures/item/car/car_green"
+        },
+        "cyberente.car_sports_yellow": {
+            "textures": "textures/item/car/car_yellow"
+        },
+        "cyberente.car_sports_orange": {
+            "textures": "textures/item/car/car_orange"
+        },
+        "cyberente.car_sports_purple": {
+            "textures": "textures/item/car/car_purple"
+        },
+        "cyberente.car_sports_pink": {
+            "textures": "textures/item/car/car_pink"
+        },
+        "cyberente.car_sports_black": {
+            "textures": "textures/item/car/car_black"
+        },
+        "cyberente.car_sports_white": {
+            "textures": "textures/item/car/car_white"
+        },
+        "cyberente.car_sports_gray": {
+            "textures": "textures/item/car/car_gray"
+        },
+        "cyberente.car_sports_cyan": {
+            "textures": "textures/item/car/car_cyan"
+        },
+        "cyberente.car_sedan_red": {
+            "textures": "textures/item/car/car_red"
+        },
+        "cyberente.car_sedan_blue": {
+            "textures": "textures/item/car/car_blue"
+        },
+        "cyberente.car_sedan_light_blue": {
+            "textures": "textures/item/car/car_light_blue"
+        },
+        "cyberente.car_sedan_green": {
+            "textures": "textures/item/car/car_green"
+        },
+        "cyberente.car_sedan_yellow": {
+            "textures": "textures/item/car/car_yellow"
+        },
+        "cyberente.car_sedan_orange": {
+            "textures": "textures/item/car/car_orange"
+        },
+        "cyberente.car_sedan_purple": {
+            "textures": "textures/item/car/car_purple"
+        },
+        "cyberente.car_sedan_pink": {
+            "textures": "textures/item/car/car_pink"
+        },
+        "cyberente.car_sedan_black": {
+            "textures": "textures/item/car/car_black"
+        },
+        "cyberente.car_sedan_white": {
+            "textures": "textures/item/car/car_white"
+        },
+        "cyberente.car_sedan_gray": {
+            "textures": "textures/item/car/car_gray"
+        },
+        "cyberente.car_sedan_cyan": {
+            "textures": "textures/item/car/car_cyan"
+        },
+        "cyberente.car_compact_red": {
+            "textures": "textures/item/car/car_red"
+        },
+        "cyberente.car_compact_blue": {
+            "textures": "textures/item/car/car_blue"
+        },
+        "cyberente.car_compact_light_blue": {
+            "textures": "textures/item/car/car_light_blue"
+        },
+        "cyberente.car_compact_green": {
+            "textures": "textures/item/car/car_green"
+        },
+        "cyberente.car_compact_yellow": {
+            "textures": "textures/item/car/car_yellow"
+        },
+        "cyberente.car_compact_orange": {
+            "textures": "textures/item/car/car_orange"
+        },
+        "cyberente.car_compact_purple": {
+            "textures": "textures/item/car/car_purple"
+        },
+        "cyberente.car_compact_pink": {
+            "textures": "textures/item/car/car_pink"
+        },
+        "cyberente.car_compact_black": {
+            "textures": "textures/item/car/car_black"
+        },
+        "cyberente.car_compact_white": {
+            "textures": "textures/item/car/car_white"
+        },
+        "cyberente.car_compact_gray": {
+            "textures": "textures/item/car/car_gray"
+        },
+        "cyberente.car_compact_cyan": {
+            "textures": "textures/item/car/car_cyan"
+        },
+        "cyberente.car_van_red": {
+            "textures": "textures/item/car/car_red"
+        },
+        "cyberente.car_van_blue": {
+            "textures": "textures/item/car/car_blue"
+        },
+        "cyberente.car_van_light_blue": {
+            "textures": "textures/item/car/car_light_blue"
+        },
+        "cyberente.car_van_green": {
+            "textures": "textures/item/car/car_green"
+        },
+        "cyberente.car_van_yellow": {
+            "textures": "textures/item/car/car_yellow"
+        },
+        "cyberente.car_van_orange": {
+            "textures": "textures/item/car/car_orange"
+        },
+        "cyberente.car_van_purple": {
+            "textures": "textures/item/car/car_purple"
+        },
+        "cyberente.car_van_pink": {
+            "textures": "textures/item/car/car_pink"
+        },
+        "cyberente.car_van_black": {
+            "textures": "textures/item/car/car_black"
+        },
+        "cyberente.car_van_white": {
+            "textures": "textures/item/car/car_white"
+        },
+        "cyberente.car_van_gray": {
+            "textures": "textures/item/car/car_gray"
+        },
+        "cyberente.car_van_cyan": {
+            "textures": "textures/item/car/car_cyan"
         }
     }
 }

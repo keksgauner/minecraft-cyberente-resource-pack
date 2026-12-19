@@ -16,6 +16,14 @@
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
 - 📁 **`scripts/`** – Generatoren (Auto, Cola, Flaggen, Glyphen, Hupen-Sounds) und Prüfungen
 
+### 🚗 Automodelle
+
+Fünf Modelle in je 12 Farben: klassisch, Sportwagen, Limousine, Kleinwagen und Bus. Die Maße stehen in
+`scripts/car_models.json`, einer Kopie von `src/main/resources/storage/car-models.json` aus dem Plugin.
+`pnpm run generate:car` (`scripts/generate_car.py`) erzeugt daraus die Java-Item-Modelle, die Bedrock-Geometrie und
+-Attachables (`cyberente:car_<farbe>` für das klassische Auto, `cyberente:car_<modell>_<farbe>` für die anderen) und die
+Geyser-Mappings.
+
 ### 🔊 Hupen-Sounds
 
 Die sechs Autohupen des Plugins (`cyberente:vehicle/horn.classic`, `.melody`, `.siren`, `.truck`, `.bell`, `.boat`) sind

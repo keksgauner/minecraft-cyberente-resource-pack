@@ -1,0 +1,6 @@
+{
+    "parent": "cyberente:item/car/car_compact",
+    "textures": {
+        "body": "minecraft:block/pink_concrete"
+    }
+}

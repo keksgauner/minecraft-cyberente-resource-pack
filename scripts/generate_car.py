@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """
-Erzeugt das Auto-Modell (12 Farben) für Java und Bedrock.
+Erzeugt die Automodelle (klassisch, Sportwagen, Limousine, Kleinwagen, Bus; je 12 Farben) für Java
+und Bedrock.
 
-Die Maße stammen aus dem Plugin (minecraft-cyberente, vehicles/CarModel.java): dort besteht das
-Auto für Java-Spieler aus Block-Displays. Bedrock kennt keine Display-Entities, deshalb trägt ein
-unsichtbarer Rüstungsständer das Item ``cyberente:car_<farbe>`` (Basis-Item ``minecraft:paper``)
-auf dem Kopf. Geyser bildet es auf ein Bedrock-Item mit Attachable (3D-Modell) ab.
+Die Modelle stehen in ``scripts/car_models.json``, einer Kopie von
+``src/main/resources/storage/car-models.json`` aus dem Plugin (minecraft-cyberente): dort besteht
+das Auto für Java-Spieler aus Block-Displays. Bedrock kennt keine Display-Entities, deshalb trägt ein
+unsichtbarer Rüstungsständer das Item ``cyberente:<name>`` (Basis-Item ``minecraft:paper``) auf dem
+Kopf. Geyser bildet es auf ein Bedrock-Item mit Attachable (3D-Modell) ab. ``<name>`` ist
+``car_<farbe>`` für das klassische Auto und ``car_<modell>_<farbe>`` für die anderen.
 
 Erzeugt bzw. aktualisiert:
 
-- java/assets/cyberente/items/car_<farbe>.json            Item-Definitionen
-- java/assets/cyberente/models/item/car/*.json            Basismodell + ein Modell pro Farbe
-- bedrock/models/entity/geometry.cyberente.car.geo.json   Geometrie
+- java/assets/cyberente/items/<name>.json                 Item-Definitionen
+- java/assets/cyberente/models/item/car/*.json            Basismodell pro Modell + eins pro Farbe
+- bedrock/models/entity/geometry.cyberente.car*.geo.json  Geometrie pro Modell
 - bedrock/animations/cyberente.car.animation.json         Lage auf dem Kopf / ausblenden
-- bedrock/attachables/cyberente.car_<farbe>.json          ein Attachable pro Farbe
+- bedrock/attachables/cyberente.<name>.json               ein Attachable pro Modell und Farbe
 - bedrock/render_controllers/cyberente.car.render_controllers.json
                                                           Glas halbtransparent, Rest deckend
-- bedrock/textures/entity/car/car_<farbe>.png             Textur-Atlas (16×16 pro Bauteil)
+- bedrock/textures/entity/car/car_<farbe>.png             Textur-Atlas (16×16 pro Bauteil, alle Modelle)
 - bedrock/textures/item/car/car_<farbe>.png               Inventar-Icon
 - bedrock/textures/item_texture.json                      Icon-Einträge cyberente.car_*
 - geysermc/geyser_mappings.json                           Einträge unter minecraft:paper
 
+Neues oder geändertes Modell: zuerst im Plugin ändern, Datei hierher kopieren, dann erzeugen.
 Aufruf aus dem Repo-Hauptordner: ``python3 scripts/generate_car.py && pnpm format``.
 Keine Abhängigkeiten außer der Standardbibliothek.
 """
@@ -49,26 +53,33 @@ COLORS = {
     "cyan": (0x15, 0x77, 0x88),
 }
 
-# Teile: (Rolle, Mitte x/y/z, Größe x/y/z) in Blöcken, wie in CarModel.PARTS.
-# +Z ist vorne, +X links, Y = 0 ist der Boden unter der Mitte des Autos.
-PARTS = [
-    ("body", (0, 0.5, 0), (1.5, 0.6, 3.0)),  # Unterbau
-    ("body", (0, 0.85, 0.95), (1.5, 0.1, 1.1)),  # Motorhaube
-    ("body", (0, 0.85, -1.15), (1.5, 0.1, 0.7)),  # Kofferraum
-    ("body", (0, 1.85, -0.25), (1.4, 0.1, 1.3)),  # Dach
-    ("glass", (0, 1.325, -0.25), (1.4, 0.95, 1.3)),  # Kabine
-    ("tire", (0.76, 0.25, 1.0), (0.2, 0.5, 0.5)),
-    ("tire", (-0.76, 0.25, 1.0), (0.2, 0.5, 0.5)),
-    ("tire", (0.76, 0.25, -1.0), (0.2, 0.5, 0.5)),
-    ("tire", (-0.76, 0.25, -1.0), (0.2, 0.5, 0.5)),
-    ("trim", (0, 0.3, 1.55), (1.55, 0.12, 0.1)),  # Stoßstange vorne
-    ("trim", (0, 0.3, -1.55), (1.55, 0.12, 0.1)),  # Stoßstange hinten
-    ("tire", (0, 0.55, 1.52), (0.6, 0.2, 0.04)),  # Kühlergrill
-    ("headlight", (0.5, 0.65, 1.52), (0.3, 0.15, 0.05)),
-    ("headlight", (-0.5, 0.65, 1.52), (0.3, 0.15, 0.05)),
-    ("taillight", (0.5, 0.65, -1.52), (0.3, 0.15, 0.05)),
-    ("taillight", (-0.5, 0.65, -1.52), (0.3, 0.15, 0.05)),
-]
+# Modelle: scripts/car_models.json ist eine Kopie von src/main/resources/storage/car-models.json aus
+# dem Plugin (Block-Displays für Java-Spieler). Pro Modell eine Liste von Quadern: Rolle, Mitte x/y/z,
+# Größe x/y/z in Blöcken. +Z ist vorne, +X links, Y = 0 ist der Boden unter der Mitte des Autos.
+MODELS = {
+    model: [(part["role"], tuple(part["center"]), tuple(part["size"])) for part in data["parts"]]
+    for model, data in json.loads((ROOT / "scripts/car_models.json").read_text(encoding="utf-8")).items()
+}
+# Das klassische Auto behält die Namen von vor 3.0.6 (cyberente:car_<farbe>, geometry.cyberente.car).
+DEFAULT_MODEL = "classic"
+
+# Rolle → Kachel bzw. Java-Textur: Räder und schwarze Teile (Kühlergrill, Spoiler) sehen gleich aus.
+ROLE_TILE = {"wheel": "tire", "black": "tire"}
+
+
+def tile_of(role: str) -> str:
+    return ROLE_TILE.get(role, role)
+
+
+def base_name(model: str) -> str:
+    """car (klassisch) bzw. car_<modell>: Java-Basismodell und Bedrock-Geometrie."""
+    return "car" if model == DEFAULT_MODEL else f"car_{model}"
+
+
+def item_name(model: str, color: str) -> str:
+    """car_<farbe> (klassisch) bzw. car_<modell>_<farbe>, wie CarModel.itemModel im Plugin."""
+    return f"{base_name(model)}_{color}"
+
 
 # Java: Blocktexturen aus Vanilla, "body" wird pro Farbe gesetzt.
 JAVA_TEXTURES = {
@@ -146,14 +157,19 @@ def r(value: float) -> float:
 
 
 def java_models() -> None:
+    for model, parts in MODELS.items():
+        java_model(model, parts)
+
+
+def java_model(model: str, parts) -> None:
     elements = []
-    for role, (cx, cy, cz), (sx, sy, sz) in PARTS:
+    for role, (cx, cy, cz), (sx, sy, sz) in parts:
         # Vorne zeigt nach Norden (-Z), wie bei Blöcken; das Modell ist um (8, 0, 8) zentriert.
         x0, x1 = 8 - (cx + sx / 2) * JAVA_SCALE, 8 - (cx - sx / 2) * JAVA_SCALE
         z0, z1 = 8 - (cz + sz / 2) * JAVA_SCALE, 8 - (cz - sz / 2) * JAVA_SCALE
         y0, y1 = (cy - sy / 2) * JAVA_SCALE, (cy + sy / 2) * JAVA_SCALE
         faces = {
-            face: {"uv": [0, 0, 16, 16], "texture": "#" + role}
+            face: {"uv": [0, 0, 16, 16], "texture": "#" + tile_of(role)}
             for face in ("north", "east", "south", "west", "up", "down")
         }
         elements.append({"from": [r(x0), r(y0), r(z0)], "to": [r(x1), r(y1), r(z1)], "faces": faces})
@@ -172,16 +188,18 @@ def java_models() -> None:
             "firstperson_lefthand": {"rotation": [0, 225, 0], "scale": [0.4, 0.4, 0.4]},
         },
     }
-    write_json(ROOT / "java/assets/cyberente/models/item/car/car.json", base)
+    base_model = base_name(model)
+    write_json(ROOT / f"java/assets/cyberente/models/item/car/{base_model}.json", base)
 
     for color in COLORS:
+        name = item_name(model, color)
         write_json(
-            ROOT / f"java/assets/cyberente/models/item/car/car_{color}.json",
-            {"parent": "cyberente:item/car/car", "textures": {"body": f"minecraft:block/{color}_concrete"}},
+            ROOT / f"java/assets/cyberente/models/item/car/{name}.json",
+            {"parent": f"cyberente:item/car/{base_model}", "textures": {"body": f"minecraft:block/{color}_concrete"}},
         )
         write_json(
-            ROOT / f"java/assets/cyberente/items/car_{color}.json",
-            {"model": {"type": "minecraft:model", "model": f"cyberente:item/car/car_{color}"}},
+            ROOT / f"java/assets/cyberente/items/{name}.json",
+            {"model": {"type": "minecraft:model", "model": f"cyberente:item/car/{name}"}},
         )
 
 
@@ -194,15 +212,24 @@ def bedrock_face(role: str) -> dict:
 
 
 def bedrock_geometry() -> None:
+    for model, parts in MODELS.items():
+        bedrock_model_geometry(model, parts)
+    bedrock_shared()
+    for model in MODELS:
+        for color in COLORS:
+            bedrock_attachable(model, color)
+
+
+def bedrock_model_geometry(model: str, parts) -> None:
     cubes = []
     glass = []
-    for role, (cx, cy, cz), (sx, sy, sz) in PARTS:
+    for role, (cx, cy, cz), (sx, sy, sz) in parts:
         # Bedrock-Modelle schauen nach -Z (links ist +X): Java-Z spiegeln. X wird mitgespiegelt
         # (Drehung um 180°), das Auto ist links und rechts gleich, man sieht davon nichts.
         origin = [r(-(cx + sx / 2) * 16), r((cy - sy / 2) * 16), r(-(cz + sz / 2) * 16)]
         size = [r(sx * 16), r(sy * 16), r(sz * 16)]
-        uv = {side: bedrock_face(role) for side in ("north", "east", "south", "west", "up", "down")}
-        if role == "tire" and sy == sz:
+        uv = {side: bedrock_face(tile_of(role)) for side in ("north", "east", "south", "west", "up", "down")}
+        if role == "wheel":
             # Räder: Felge auf den Außenseiten
             uv["east"] = uv["west"] = bedrock_face("wheel")
         cube = {"origin": origin, "size": size, "uv": uv}
@@ -213,7 +240,7 @@ def bedrock_geometry() -> None:
         "minecraft:geometry": [
             {
                 "description": {
-                    "identifier": "geometry.cyberente.car",
+                    "identifier": f"geometry.cyberente.{base_name(model)}",
                     "texture_width": BEDROCK_ATLAS[0],
                     "texture_height": BEDROCK_ATLAS[1],
                     "visible_bounds_width": 5,
@@ -233,8 +260,11 @@ def bedrock_geometry() -> None:
             }
         ],
     }
-    write_json(ROOT / "bedrock/models/entity/geometry.cyberente.car.geo.json", geometry)
+    write_json(ROOT / f"bedrock/models/entity/geometry.cyberente.{base_name(model)}.geo.json", geometry)
 
+
+def bedrock_shared() -> None:
+    """Animation und Render-Controller: gleich für alle Modelle (Knochen car, car_body, car_glass)."""
     animations = {
         "format_version": "1.8.0",
         "animations": {
@@ -252,36 +282,6 @@ def bedrock_geometry() -> None:
     }
     write_json(ROOT / "bedrock/animations/cyberente.car.animation.json", animations)
 
-    for color in COLORS:
-        attachable = {
-            "format_version": "1.10.0",
-            "minecraft:attachable": {
-                "description": {
-                    "identifier": f"cyberente:car_{color}",
-                    "materials": {
-                        "default": "entity_alphatest_one_sided",
-                        "glass": "entity_alphablend",
-                        "enchanted": "entity_alphatest_glint",
-                    },
-                    "textures": {
-                        "default": f"textures/entity/car/car_{color}",
-                        "enchanted": "textures/misc/enchanted_item_glint",
-                    },
-                    "geometry": {"default": "geometry.cyberente.car"},
-                    "scripts": {
-                        "pre_animation": ["v.head = c.item_slot == 'head' && !c.is_first_person;"],
-                        "animate": [{"head": "v.head"}, {"hide": "!v.head"}],
-                    },
-                    "animations": {
-                        "head": "animation.cyberente.car.head",
-                        "hide": "animation.cyberente.car.hide",
-                    },
-                    "render_controllers": ["controller.render.cyberente.car"],
-                }
-            },
-        }
-        write_json(ROOT / f"bedrock/attachables/cyberente.car_{color}.json", attachable)
-
     controllers = {
         "format_version": "1.10.0",
         "render_controllers": {
@@ -293,6 +293,38 @@ def bedrock_geometry() -> None:
         },
     }
     write_json(ROOT / "bedrock/render_controllers/cyberente.car.render_controllers.json", controllers)
+
+
+def bedrock_attachable(model: str, color: str) -> None:
+    name = item_name(model, color)
+    attachable = {
+        "format_version": "1.10.0",
+        "minecraft:attachable": {
+            "description": {
+                "identifier": f"cyberente:{name}",
+                "materials": {
+                    "default": "entity_alphatest_one_sided",
+                    "glass": "entity_alphablend",
+                    "enchanted": "entity_alphatest_glint",
+                },
+                "textures": {
+                    "default": f"textures/entity/car/car_{color}",
+                    "enchanted": "textures/misc/enchanted_item_glint",
+                },
+                "geometry": {"default": f"geometry.cyberente.{base_name(model)}"},
+                "scripts": {
+                    "pre_animation": ["v.head = c.item_slot == 'head' && !c.is_first_person;"],
+                    "animate": [{"head": "v.head"}, {"hide": "!v.head"}],
+                },
+                "animations": {
+                    "head": "animation.cyberente.car.head",
+                    "hide": "animation.cyberente.car.hide",
+                },
+                "render_controllers": ["controller.render.cyberente.car"],
+            }
+        },
+    }
+    write_json(ROOT / f"bedrock/attachables/cyberente.{name}.json", attachable)
 
 
 def noise(x: int, y: int, seed: int) -> float:
@@ -414,8 +446,9 @@ def item_texture_json() -> None:
     path = ROOT / "bedrock/textures/item_texture.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     textures = {k: v for k, v in data["texture_data"].items() if not k.startswith("cyberente.car_")}
-    for color in COLORS:
-        textures[f"cyberente.car_{color}"] = {"textures": f"textures/item/car/car_{color}"}
+    for model in MODELS:
+        for color in COLORS:
+            textures[f"cyberente.{item_name(model, color)}"] = {"textures": f"textures/item/car/car_{color}"}
     data["texture_data"] = textures
     write_json(path, data)
 
@@ -424,15 +457,17 @@ def geyser_mappings() -> None:
     path = ROOT / "geysermc/geyser_mappings.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     paper = [d for d in data["items"].get("minecraft:paper", []) if not d.get("model", "").startswith("cyberente:car_")]
-    for color in COLORS:
-        paper.append(
-            {
-                "bedrock_identifier": f"cyberente:car_{color}",
-                "model": f"cyberente:car_{color}",
-                "type": "definition",
-                "bedrock_options": {"allow_offhand": False},
-            }
-        )
+    for model in MODELS:
+        for color in COLORS:
+            name = item_name(model, color)
+            paper.append(
+                {
+                    "bedrock_identifier": f"cyberente:{name}",
+                    "model": f"cyberente:{name}",
+                    "type": "definition",
+                    "bedrock_options": {"allow_offhand": False},
+                }
+            )
     data["items"]["minecraft:paper"] = paper
     write_json(path, data)
 
@@ -443,4 +478,4 @@ if __name__ == "__main__":
     bedrock_textures()
     item_texture_json()
     geyser_mappings()
-    print(f"Auto in {len(COLORS)} Farben erzeugt.")
+    print(f"{len(MODELS)} Automodelle in je {len(COLORS)} Farben erzeugt.")
