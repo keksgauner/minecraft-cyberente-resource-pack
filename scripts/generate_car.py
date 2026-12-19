@@ -56,10 +56,15 @@ COLORS = {
 # Modelle: scripts/car_models.json ist eine Kopie von src/main/resources/storage/car-models.json aus
 # dem Plugin (Block-Displays für Java-Spieler). Pro Modell eine Liste von Quadern: Rolle, Mitte x/y/z,
 # Größe x/y/z in Blöcken. +Z ist vorne, +X links, Y = 0 ist der Boden unter der Mitte des Autos.
+_MODEL_DATA = json.loads((ROOT / "scripts/car_models.json").read_text(encoding="utf-8"))
 MODELS = {
     model: [(part["role"], tuple(part["center"]), tuple(part["size"])) for part in data["parts"]]
-    for model, data in json.loads((ROOT / "scripts/car_models.json").read_text(encoding="utf-8")).items()
+    for model, data in _MODEL_DATA.items()
 }
+# Fahrerplatz (x, z): Dort ist der Sitz, auf dem der Rüstungsständer mitfährt. Auf Bedrock wird das
+# Modell deshalb um den Fahrerplatz verschoben (wie die Block-Displays im Plugin, CarModel#transformation).
+# Die Java-Item-Modelle bleiben mittig (Inventar), in der Welt sehen Java-Spieler die Block-Displays.
+DRIVERS = {model: tuple(data["driver"]) for model, data in _MODEL_DATA.items()}
 # Das klassische Auto behält die Namen von vor 3.0.6 (cyberente:car_<farbe>, geometry.cyberente.car).
 DEFAULT_MODEL = "classic"
 
@@ -223,7 +228,9 @@ def bedrock_geometry() -> None:
 def bedrock_model_geometry(model: str, parts) -> None:
     cubes = []
     glass = []
+    driver_x, driver_z = DRIVERS[model]
     for role, (cx, cy, cz), (sx, sy, sz) in parts:
+        cx, cz = cx - driver_x, cz - driver_z
         # Bedrock-Modelle schauen nach -Z (links ist +X): Java-Z spiegeln. X wird mitgespiegelt
         # (Drehung um 180°), das Auto ist links und rechts gleich, man sieht davon nichts.
         origin = [r(-(cx + sx / 2) * 16), r((cy - sy / 2) * 16), r(-(cz + sz / 2) * 16)]

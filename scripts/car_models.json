@@ -1,5 +1,11 @@
 {
     "classic": {
+        "driver": [0.35, 0.05],
+        "passengers": [
+            [-0.35, 0.05],
+            [0.35, -0.6],
+            [-0.35, -0.6]
+        ],
         "parts": [
             {
                 "note": "Unterbau",
@@ -92,6 +98,8 @@
         ]
     },
     "sports": {
+        "driver": [0.35, -0.1],
+        "passengers": [[-0.35, -0.1]],
         "parts": [
             {
                 "note": "Unterbau, flach",
@@ -206,6 +214,12 @@
         ]
     },
     "sedan": {
+        "driver": [0.37, 0.1],
+        "passengers": [
+            [-0.37, 0.1],
+            [0.37, -0.6],
+            [-0.37, -0.6]
+        ],
         "parts": [
             {
                 "note": "Unterbau, lang",
@@ -309,6 +323,8 @@
         ]
     },
     "compact": {
+        "driver": [0.33, -0.2],
+        "passengers": [[-0.33, -0.2]],
         "parts": [
             {
                 "note": "Unterbau, kurz",
@@ -424,6 +440,14 @@
         ]
     },
     "van": {
+        "driver": [0.4, 0.6],
+        "passengers": [
+            [-0.4, 0.6],
+            [0.4, -0.15],
+            [-0.4, -0.15],
+            [0.4, -0.9],
+            [-0.4, -0.9]
+        ],
         "parts": [
             {
                 "note": "Unterbau, hoch",
