@@ -144,12 +144,21 @@ def classic():
 
 
 def melody():
-    """La Cucaracha on a musical air horn: C C C F A (same notes as the note block version)."""
-    notes = [(523.25, 0.0, 0.09), (523.25, 0.1, 0.09), (523.25, 0.2, 0.09), (698.46, 0.3, 0.19), (880.0, 0.5, 0.3)]
+    """La Cucaracha on a musical air horn: C C C F A, twice, the last A held (same notes and ticks as the
+    note block version in the plugin, 1 tick = 0.05 s)."""
+    c, f, a = 523.25, 698.46, 880.0
+    phrase = [(c, 3), (c, 3), (c, 3), (f, 6), (a, 9), (c, 3), (c, 3), (c, 3), (f, 6), (a, 12)]
     out = silence(0.0)
-    for freq, start, length in notes:
-        tone = brass(lambda t, f=freq: f, length, harmonics=10, rolloff=1.1, drive=1.8, attack=0.01, release=0.04)
+    start = 0.0
+    for i, (freq, ticks) in enumerate(phrase):
+        last = i == len(phrase) - 1
+        length = ticks * 0.05 - (0.0 if last else 0.015)
+        tone = brass(
+            lambda t, f=freq: f, length, harmonics=10, rolloff=1.1, drive=1.8, attack=0.01,
+            release=0.2 if last else 0.04,
+        )
         mix(out, tone, start)
+        start += ticks * 0.05
     return lowpass(out, 6000)
 
 
