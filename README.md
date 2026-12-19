@@ -18,7 +18,7 @@
 
 ### 🔊 Hupen-Sounds
 
-Die sechs Autohupen des Plugins (`cyberente:horn.classic`, `.melody`, `.siren`, `.truck`, `.bell`, `.boat`) sind
+Die sechs Autohupen des Plugins (`cyberente:vehicle/horn.classic`, `.melody`, `.siren`, `.truck`, `.bell`, `.boat`) sind
 synthetisch erzeugt, ohne Aufnahmen: `pnpm run generate:sounds` (`scripts/generate_sounds.py`, braucht `ffmpeg` mit
 libvorbis) schreibt die Mono-Ogg-Dateien für Java (`java/assets/cyberente/sounds.json`) und Bedrock
 (`bedrock/sounds/sound_definitions.json`, gleiche Namen, Geyser reicht sie durch).

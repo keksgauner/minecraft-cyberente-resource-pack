@@ -4,10 +4,10 @@ Every horn is synthesized from sine partials (no recordings, no licences), writt
 converted to Ogg Vorbis with ffmpeg. Mono matters: Java only plays mono sounds positionally.
 
 Writes:
-  java/assets/cyberente/sounds/horn/<name>.ogg   + java/assets/cyberente/sounds.json
-  bedrock/sounds/horn/<name>.ogg                 + bedrock/sounds/sound_definitions.json
+  java/assets/cyberente/sounds/vehicle/horn/<name>.ogg   + java/assets/cyberente/sounds.json
+  bedrock/sounds/vehicle/horn/<name>.ogg                 + bedrock/sounds/sound_definitions.json
 
-Sound IDs: cyberente:horn.<name> (Java event horn.<name> in namespace cyberente; Geyser passes the
+Sound IDs: cyberente:vehicle/horn.<name> (Java event vehicle/horn.<name> in namespace cyberente; Geyser passes the
 Java ID unchanged to Bedrock, so the Bedrock definition has the same name).
 
 Usage (from the repository root): python3 -I scripts/generate_sounds.py
@@ -28,6 +28,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 JAVA_SOUNDS = ROOT / "java" / "assets" / "cyberente" / "sounds"
 BEDROCK_SOUNDS = ROOT / "bedrock" / "sounds"
+
+# Sound events are named after the plugin command /vehicle: cyberente:vehicle/horn.<name>
+EVENT_PREFIX = "vehicle/horn."
+# Folder of the .ogg files below sounds/
+FOLDER = "vehicle/horn"
 
 RATE = 44100
 # Peak level of every sound (about -1 dBFS)
@@ -271,18 +276,18 @@ def main():
             samples = normalize(build())
             wav = Path(tmp) / f"{name}.wav"
             write_wav(wav, samples)
-            to_ogg(wav, JAVA_SOUNDS / "horn" / f"{name}.ogg")
-            (BEDROCK_SOUNDS / "horn").mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(JAVA_SOUNDS / "horn" / f"{name}.ogg", BEDROCK_SOUNDS / "horn" / f"{name}.ogg")
-            java_events[f"horn.{name}"] = {
-                "sounds": [{"name": f"cyberente:horn/{name}"}],
+            to_ogg(wav, JAVA_SOUNDS / FOLDER / f"{name}.ogg")
+            (BEDROCK_SOUNDS / FOLDER).mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(JAVA_SOUNDS / FOLDER / f"{name}.ogg", BEDROCK_SOUNDS / FOLDER / f"{name}.ogg")
+            java_events[f"{EVENT_PREFIX}{name}"] = {
+                "sounds": [{"name": f"cyberente:{FOLDER}/{name}"}],
             }
-            bedrock_definitions[f"cyberente:horn.{name}"] = {
+            bedrock_definitions[f"cyberente:{EVENT_PREFIX}{name}"] = {
                 "category": "neutral",
                 "max_distance": BEDROCK_MAX_DISTANCE,
-                "sounds": [{"name": f"sounds/horn/{name}", "load_on_low_memory": True}],
+                "sounds": [{"name": f"sounds/{FOLDER}/{name}", "load_on_low_memory": True}],
             }
-            print(f"horn.{name}: {len(samples) / RATE:.2f} s")
+            print(f"{EVENT_PREFIX}{name}: {len(samples) / RATE:.2f} s")
     write_json(ROOT / "java" / "assets" / "cyberente" / "sounds.json", java_events)
     write_json(
         BEDROCK_SOUNDS / "sound_definitions.json",

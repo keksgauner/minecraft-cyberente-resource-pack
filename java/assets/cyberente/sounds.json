@@ -1,43 +1,43 @@
 {
-    "horn.classic": {
+    "vehicle/horn.classic": {
         "sounds": [
             {
-                "name": "cyberente:horn/classic"
+                "name": "cyberente:vehicle/horn/classic"
             }
         ]
     },
-    "horn.melody": {
+    "vehicle/horn.melody": {
         "sounds": [
             {
-                "name": "cyberente:horn/melody"
+                "name": "cyberente:vehicle/horn/melody"
             }
         ]
     },
-    "horn.siren": {
+    "vehicle/horn.siren": {
         "sounds": [
             {
-                "name": "cyberente:horn/siren"
+                "name": "cyberente:vehicle/horn/siren"
             }
         ]
     },
-    "horn.truck": {
+    "vehicle/horn.truck": {
         "sounds": [
             {
-                "name": "cyberente:horn/truck"
+                "name": "cyberente:vehicle/horn/truck"
             }
         ]
     },
-    "horn.bell": {
+    "vehicle/horn.bell": {
         "sounds": [
             {
-                "name": "cyberente:horn/bell"
+                "name": "cyberente:vehicle/horn/bell"
             }
         ]
     },
-    "horn.boat": {
+    "vehicle/horn.boat": {
         "sounds": [
             {
-                "name": "cyberente:horn/boat"
+                "name": "cyberente:vehicle/horn/boat"
             }
         ]
     }
