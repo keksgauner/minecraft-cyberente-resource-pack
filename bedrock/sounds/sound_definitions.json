@@ -1,0 +1,65 @@
+{
+    "format_version": "1.20.20",
+    "sound_definitions": {
+        "cyberente:horn.classic": {
+            "category": "neutral",
+            "max_distance": 48.0,
+            "sounds": [
+                {
+                    "name": "sounds/horn/classic",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:horn.melody": {
+            "category": "neutral",
+            "max_distance": 48.0,
+            "sounds": [
+                {
+                    "name": "sounds/horn/melody",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:horn.siren": {
+            "category": "neutral",
+            "max_distance": 48.0,
+            "sounds": [
+                {
+                    "name": "sounds/horn/siren",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:horn.truck": {
+            "category": "neutral",
+            "max_distance": 48.0,
+            "sounds": [
+                {
+                    "name": "sounds/horn/truck",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:horn.bell": {
+            "category": "neutral",
+            "max_distance": 48.0,
+            "sounds": [
+                {
+                    "name": "sounds/horn/bell",
+                    "load_on_low_memory": true
+                }
+            ]
+        },
+        "cyberente:horn.boat": {
+            "category": "neutral",
+            "max_distance": 48.0,
+            "sounds": [
+                {
+                    "name": "sounds/horn/boat",
+                    "load_on_low_memory": true
+                }
+            ]
+        }
+    }
+}

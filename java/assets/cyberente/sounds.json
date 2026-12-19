@@ -1,0 +1,44 @@
+{
+    "horn.classic": {
+        "sounds": [
+            {
+                "name": "cyberente:horn/classic"
+            }
+        ]
+    },
+    "horn.melody": {
+        "sounds": [
+            {
+                "name": "cyberente:horn/melody"
+            }
+        ]
+    },
+    "horn.siren": {
+        "sounds": [
+            {
+                "name": "cyberente:horn/siren"
+            }
+        ]
+    },
+    "horn.truck": {
+        "sounds": [
+            {
+                "name": "cyberente:horn/truck"
+            }
+        ]
+    },
+    "horn.bell": {
+        "sounds": [
+            {
+                "name": "cyberente:horn/bell"
+            }
+        ]
+    },
+    "horn.boat": {
+        "sounds": [
+            {
+                "name": "cyberente:horn/boat"
+            }
+        ]
+    }
+}
