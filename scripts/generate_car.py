@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Erzeugt die Automodelle (klassisch, Sportwagen, Limousine, Kleinwagen, Bus; je 12 Farben) für Java
+Erzeugt die Automodelle (klassisch, Sportwagen, Limousine, Kleinwagen, Bus, Raumauto; je 12 Farben) für Java
 und Bedrock.
 
 Die Modelle stehen in ``scripts/car_models.json``, einer Kopie von

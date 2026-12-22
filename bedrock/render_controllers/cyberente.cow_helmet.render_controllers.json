@@ -1,0 +1,17 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.cyberente.cow_helmet": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                },
+                {
+                    "helmet_glass": "Material.glass"
+                }
+            ],
+            "textures": ["Texture.default"]
+        }
+    }
+}

@@ -37,6 +37,14 @@
         ],
         "minecraft:paper": [
             {
+                "bedrock_identifier": "cyberente:cow_helmet",
+                "model": "cyberente:cow_helmet",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
                 "bedrock_identifier": "cyberente:flag_de",
                 "model": "cyberente:flag_de",
                 "type": "definition",
@@ -743,6 +751,102 @@
             {
                 "bedrock_identifier": "cyberente:car_van_cyan",
                 "model": "cyberente:car_van_cyan",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_red",
+                "model": "cyberente:car_rover_red",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_blue",
+                "model": "cyberente:car_rover_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_light_blue",
+                "model": "cyberente:car_rover_light_blue",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_green",
+                "model": "cyberente:car_rover_green",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_yellow",
+                "model": "cyberente:car_rover_yellow",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_orange",
+                "model": "cyberente:car_rover_orange",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_purple",
+                "model": "cyberente:car_rover_purple",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_pink",
+                "model": "cyberente:car_rover_pink",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_black",
+                "model": "cyberente:car_rover_black",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_white",
+                "model": "cyberente:car_rover_white",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_gray",
+                "model": "cyberente:car_rover_gray",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
+            },
+            {
+                "bedrock_identifier": "cyberente:car_rover_cyan",
+                "model": "cyberente:car_rover_cyan",
                 "type": "definition",
                 "bedrock_options": {
                     "allow_offhand": false

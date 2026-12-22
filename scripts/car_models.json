@@ -576,5 +576,122 @@
                 "size": [0.15, 0.3, 0.05]
             }
         ]
+    },
+    "rover": {
+        "driver": [0.32, 0.0],
+        "passengers": [[-0.32, 0.0]],
+        "parts": [
+            {
+                "note": "Bodenplatte, schmal",
+                "role": "body",
+                "center": [0, 0.45, 0],
+                "size": [1.1, 0.16, 2.2]
+            },
+            {
+                "note": "Bugkasten",
+                "role": "body",
+                "center": [0, 0.68, 0.85],
+                "size": [0.9, 0.3, 0.5]
+            },
+            {
+                "note": "Sitzbank",
+                "role": "trim",
+                "center": [0, 0.6, -0.1],
+                "size": [1.1, 0.14, 0.6]
+            },
+            {
+                "note": "Akkukasten",
+                "role": "body",
+                "center": [0, 0.73, -0.85],
+                "size": [1.0, 0.4, 0.45]
+            },
+            {
+                "note": "Überrollbügel hinten",
+                "role": "trim",
+                "center": [0.63, 1.2, -0.5],
+                "size": [0.08, 1.4, 0.08]
+            },
+            {
+                "role": "trim",
+                "center": [-0.63, 1.2, -0.5],
+                "size": [0.08, 1.4, 0.08]
+            },
+            {
+                "note": "Bügel vorne",
+                "role": "trim",
+                "center": [0.63, 1.2, 0.5],
+                "size": [0.08, 1.4, 0.08]
+            },
+            {
+                "role": "trim",
+                "center": [-0.63, 1.2, 0.5],
+                "size": [0.08, 1.4, 0.08]
+            },
+            {
+                "note": "Dachrahmen",
+                "role": "body",
+                "center": [0, 1.93, 0],
+                "size": [1.36, 0.06, 1.2]
+            },
+            {
+                "note": "Solarzellen",
+                "role": "black",
+                "center": [0, 1.98, 0],
+                "size": [1.2, 0.04, 1.04]
+            },
+            {
+                "note": "Antenne",
+                "role": "trim",
+                "center": [-0.4, 1.7, -0.95],
+                "size": [0.05, 1.54, 0.05]
+            },
+            {
+                "note": "Antennenschüssel",
+                "role": "body",
+                "center": [-0.4, 2.5, -0.95],
+                "size": [0.3, 0.06, 0.3]
+            },
+            {
+                "note": "breite Räder",
+                "role": "wheel",
+                "center": [0.7, 0.28, 0.85],
+                "size": [0.28, 0.56, 0.56]
+            },
+            {
+                "role": "wheel",
+                "center": [-0.7, 0.28, 0.85],
+                "size": [0.28, 0.56, 0.56]
+            },
+            {
+                "role": "wheel",
+                "center": [0.7, 0.28, -0.85],
+                "size": [0.28, 0.56, 0.56]
+            },
+            {
+                "role": "wheel",
+                "center": [-0.7, 0.28, -0.85],
+                "size": [0.28, 0.56, 0.56]
+            },
+            {
+                "role": "headlight",
+                "center": [0.3, 0.7, 1.12],
+                "size": [0.22, 0.16, 0.05]
+            },
+            {
+                "role": "headlight",
+                "center": [-0.3, 0.7, 1.12],
+                "size": [0.22, 0.16, 0.05]
+            },
+            {
+                "role": "taillight",
+                "center": [0.38, 0.7, -1.1],
+                "size": [0.18, 0.12, 0.05]
+            },
+            {
+                "role": "taillight",
+                "center": [-0.38, 0.7, -1.1],
+                "size": [0.18, 0.12, 0.05]
+            }
+        ]
     }
 }
