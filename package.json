@@ -6,7 +6,7 @@
     "scripts": {
         "test": "pnpm run validate:json && pnpm run check:pack && pnpm run test:glyphs",
         "test:glyphs": "python3 -I scripts/test_glyphs.py",
-        "generate": "pnpm run generate:car && pnpm run generate:cola && pnpm run generate:cow-helmet && pnpm run generate:flags && pnpm run generate:glyphs && pnpm run generate:laser-head && pnpm run generate:sounds && pnpm run format",
+        "generate": "pnpm run generate:car && pnpm run generate:cola && pnpm run generate:cow-helmet && pnpm run generate:flags && pnpm run generate:glyphs && pnpm run generate:laser-head && pnpm run generate:sounds && pnpm run generate:ufo && pnpm run format",
         "generate:car": "python3 -I scripts/generate_car.py",
         "generate:cola": "python3 -I scripts/generate_cola.py",
         "generate:cow-helmet": "python3 -I scripts/generate_cow_helmet.py",
@@ -14,6 +14,7 @@
         "generate:glyphs": "python3 -I scripts/generate_glyph_e2.py",
         "generate:laser-head": "python3 -I scripts/generate_laser_head.py",
         "generate:sounds": "python3 -I scripts/generate_sounds.py",
+        "generate:ufo": "python3 -I scripts/generate_ufo.py",
         "format": "prettier . --write --ignore-unknown",
         "format:check": "prettier . --check --ignore-unknown",
         "validate:json": "node scripts/validate-json.mjs",

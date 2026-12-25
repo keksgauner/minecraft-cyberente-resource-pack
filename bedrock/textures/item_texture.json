@@ -328,6 +328,9 @@
         },
         "cyberente.laser_head": {
             "textures": "textures/item/laser_head"
+        },
+        "cyberente.ufo": {
+            "textures": "textures/item/ufo"
         }
     }
 }

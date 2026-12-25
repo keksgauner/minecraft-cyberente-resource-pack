@@ -14,7 +14,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, Flaggen, Glyphen, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, UFO, Flaggen, Glyphen, Hupen-Sounds) und Prüfungen
 
 ### 🚗 Automodelle
 
@@ -34,6 +34,13 @@ für Bedrock-Spieler ein unsichtbarer Rüstungsständer auf der Kuh; Java-Spiele
 `pnpm run generate:laser-head` (`scripts/generate_laser_head.py`) erzeugt den Kopf des Abwehr-Lasers gegen Meteoroiden,
 `cyberente:laser_head`. Er schwebt und dreht sich über der Laserstation: für Java-Spieler als Item-Display, für
 Bedrock-Spieler auf dem Kopf eines unsichtbaren Rüstungsständers.
+
+### 🛸 UFO
+
+`pnpm run generate:ufo` (`scripts/generate_ufo.py`) erzeugt die fliegende Untertasse mit Glaskuppel. Java-Spieler sehen
+zwei Item-Displays im Maßstab der Autos: `cyberente:ufo` (Rumpf) und `cyberente:ufo_ring` (Ring an der Unterseite, den
+das Plugin dreht). Für Bedrock-Spieler trägt ein unsichtbarer Rüstungsständer `cyberente:ufo`; darin sind Rumpf und Ring,
+und der Ring dreht sich durch eine Animation.
 
 ### 🔊 Hupen-Sounds
 
