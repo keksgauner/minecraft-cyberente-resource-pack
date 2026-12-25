@@ -1,0 +1,188 @@
+{
+    "textures": {
+        "laser": "cyberente:item/laser_head",
+        "particle": "#laser"
+    },
+    "elements": [
+        {
+            "from": [4.0, 2.4, 4.0],
+            "to": [12.0, 7.2, 12.0],
+            "faces": {
+                "north": {
+                    "uv": [0.0, 0.0, 8.0, 8.0],
+                    "texture": "#laser"
+                },
+                "east": {
+                    "uv": [0.0, 0.0, 8.0, 8.0],
+                    "texture": "#laser"
+                },
+                "south": {
+                    "uv": [0.0, 0.0, 8.0, 8.0],
+                    "texture": "#laser"
+                },
+                "west": {
+                    "uv": [0.0, 0.0, 8.0, 8.0],
+                    "texture": "#laser"
+                },
+                "up": {
+                    "uv": [0.0, 0.0, 8.0, 8.0],
+                    "texture": "#laser"
+                },
+                "down": {
+                    "uv": [0.0, 0.0, 8.0, 8.0],
+                    "texture": "#laser"
+                }
+            }
+        },
+        {
+            "from": [6.24, 5.6, 6.24],
+            "to": [9.76, 15.2, 9.76],
+            "faces": {
+                "north": {
+                    "uv": [8.0, 0.0, 16.0, 8.0],
+                    "texture": "#laser"
+                },
+                "east": {
+                    "uv": [8.0, 0.0, 16.0, 8.0],
+                    "texture": "#laser"
+                },
+                "south": {
+                    "uv": [8.0, 0.0, 16.0, 8.0],
+                    "texture": "#laser"
+                },
+                "west": {
+                    "uv": [8.0, 0.0, 16.0, 8.0],
+                    "texture": "#laser"
+                },
+                "up": {
+                    "uv": [8.0, 0.0, 16.0, 8.0],
+                    "texture": "#laser"
+                },
+                "down": {
+                    "uv": [8.0, 0.0, 16.0, 8.0],
+                    "texture": "#laser"
+                }
+            }
+        },
+        {
+            "from": [7.04, 15.04, 7.04],
+            "to": [8.96, 16.96, 8.96],
+            "faces": {
+                "north": {
+                    "uv": [0.0, 8.0, 8.0, 16.0],
+                    "texture": "#laser"
+                },
+                "east": {
+                    "uv": [0.0, 8.0, 8.0, 16.0],
+                    "texture": "#laser"
+                },
+                "south": {
+                    "uv": [0.0, 8.0, 8.0, 16.0],
+                    "texture": "#laser"
+                },
+                "west": {
+                    "uv": [0.0, 8.0, 8.0, 16.0],
+                    "texture": "#laser"
+                },
+                "up": {
+                    "uv": [0.0, 8.0, 8.0, 16.0],
+                    "texture": "#laser"
+                },
+                "down": {
+                    "uv": [0.0, 8.0, 8.0, 16.0],
+                    "texture": "#laser"
+                }
+            },
+            "shade": false
+        },
+        {
+            "from": [12.0, 3.2, 5.6],
+            "to": [13.6, 6.4, 10.4],
+            "faces": {
+                "north": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "east": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "south": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "west": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "up": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "down": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                }
+            }
+        },
+        {
+            "from": [2.4, 3.2, 5.6],
+            "to": [4.0, 6.4, 10.4],
+            "faces": {
+                "north": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "east": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "south": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "west": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "up": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                },
+                "down": {
+                    "uv": [8.0, 8.0, 16.0, 16.0],
+                    "texture": "#laser"
+                }
+            }
+        }
+    ],
+    "display": {
+        "gui": {
+            "rotation": [30, 225, 0],
+            "scale": [0.9, 0.9, 0.9]
+        },
+        "ground": {
+            "translation": [0, 2, 0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "fixed": {
+            "rotation": [0, 0, 0],
+            "translation": [0, 0, 0],
+            "scale": [1, 1, 1]
+        },
+        "thirdperson_righthand": {
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "thirdperson_lefthand": {
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "firstperson_righthand": {
+            "rotation": [0, 45, 0],
+            "scale": [0.5, 0.5, 0.5]
+        },
+        "firstperson_lefthand": {
+            "rotation": [0, 225, 0],
+            "scale": [0.5, 0.5, 0.5]
+        }
+    }
+}

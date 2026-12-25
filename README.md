@@ -14,7 +14,7 @@
 - 📁 **`geysermc/`** – Mappings und Anpassungen für **GeyserMC**
 - 📁 **`images/`** – Sonstige Bilder und Vorschau-Screenshots
 - 📁 **`java/`** – Texturenpack für **Minecraft Java Edition**
-- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Flaggen, Glyphen, Hupen-Sounds) und Prüfungen
+- 📁 **`scripts/`** – Generatoren (Auto, Cola, Kuhhelm, Laserkopf, Flaggen, Glyphen, Hupen-Sounds) und Prüfungen
 
 ### 🚗 Automodelle
 
@@ -28,6 +28,12 @@ Geyser-Mappings.
 
 `pnpm run generate:cow-helmet` (`scripts/generate_cow_helmet.py`) erzeugt den Glashelm `cyberente:cow_helmet`. Ihn trägt
 für Bedrock-Spieler ein unsichtbarer Rüstungsständer auf der Kuh; Java-Spieler sehen im Plugin einen Glasblock.
+
+### 🔫 Laserkopf
+
+`pnpm run generate:laser-head` (`scripts/generate_laser_head.py`) erzeugt den Kopf des Abwehr-Lasers gegen Meteoroiden,
+`cyberente:laser_head`. Er schwebt und dreht sich über der Laserstation: für Java-Spieler als Item-Display, für
+Bedrock-Spieler auf dem Kopf eines unsichtbaren Rüstungsständers.
 
 ### 🔊 Hupen-Sounds
 

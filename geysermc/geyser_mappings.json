@@ -851,6 +851,14 @@
                 "bedrock_options": {
                     "allow_offhand": false
                 }
+            },
+            {
+                "bedrock_identifier": "cyberente:laser_head",
+                "model": "cyberente:laser_head",
+                "type": "definition",
+                "bedrock_options": {
+                    "allow_offhand": false
+                }
             }
         ]
     }
